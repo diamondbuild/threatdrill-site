@@ -3,280 +3,279 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ThreatDrill — Train on today's real threats</title>
-  <meta name="description" content="Cybersecurity training built from live threat intelligence. A daily timed drill from the day's real CISA KEV threat, 47 lessons across 9 paths — Security+-aligned fundamentals plus advanced CISSP- and CISA-aligned tracks — timed practice exams, and badges you can add to LinkedIn." />
-  <meta property="og:title" content="ThreatDrill — Train on today's real threats" />
-  <meta property="og:description" content="A daily timed security drill built from the day's real threat. Live CISA KEV intel, 9 learning paths, 2,350 exam-grade questions, LinkedIn-ready badges." />
+  <title>ThreatDrill — Work the security shift</title>
+  <meta name="description" content="Cybersecurity training for iPhone. Work a timed shift of security alerts, take a daily drill built from the day's real CISA KEV threat, and study 53 lessons across 10 paths, including AI &amp; LLM Security." />
+  <meta property="og:title" content="ThreatDrill — Work the security shift" />
+  <meta property="og:description" content="Triage security alerts against the clock, learn from every call. Live CISA KEV intel, a daily drill, 10 learning paths and 2,550 questions." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://threatdrill.app" />
-  <meta property="og:image" content="https://threatdrill.app/img/home.webp" />
+  <meta property="og:image" content="https://threatdrill.app/img/shift.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#070B0A" />
+  <meta name="theme-color" content="#0F1013" />
   <meta name="color-scheme" content="dark" />
   <meta name="apple-itunes-app" content="app-id=6795619164" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
-    /* Landing page 2026-10 — converted from the Claude Design canvas
-       (ThreatDrill Website). Layout is inline-styled per the design; this
-       block holds only what inline styles can't: hover states, screenshots
-       and small-screen adjustments. */
+    /* Landing page 2.0 — "Signal" design, matching the app. */
+    :root {
+      --ground: #0F1013; --card: #191B20; --line: #2A2D34; --line2: #3A3D45;
+      --text: #F4F1EA; --muted: #A4A7AE; --faint: #6E717A;
+      --cream: #F4F1EA; --on-cream: #0F1013; --on-cream-muted: #55585F;
+      --em: #19C39A; --on-em: #05211B; --em-light: #4FE3BD; --em-dark: #123B31;
+      --coral: #FF5A45; --on-coral: #2A0A05; --coral-dark: #43201B;
+      --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: #070B0A; color: #E8EEEC; -webkit-font-smoothing: antialiased; }
-    a { color: #2DD4A7; text-decoration: none; }
-    a:hover { color: #6BE6C3; }
-    .hov0:hover { color: #E8EEEC !important; }
-    .hov1:hover { background: #2DD4A7 !important; color: #06120D !important; }
-    .hov2:hover { border-color: #2DD4A7 !important; color: #E8EEEC !important; }
+    body { margin: 0; background: var(--ground); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: var(--em-light); text-decoration: none; }
+    a:hover { color: var(--text); }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+    .head { font-family: var(--head); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: -.005em; line-height: .92; margin: 0; }
+    .mono { font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .muted { color: var(--muted); }
+    .pill { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 700; font-size: 15px; }
+    .pill-em { background: var(--em); color: var(--on-em); }
+    .pill-em:hover { background: var(--em-light); color: var(--on-em); }
+    .pill-line { border: 1px solid var(--line2); color: var(--text); }
+    .pill-line:hover { border-color: var(--em); color: var(--text); }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
+    .card h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
+    .card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .tag { display: inline-block; padding: 5px 10px; border-radius: 999px; font: 700 10px var(--mono); letter-spacing: .1em; }
+    .tag-em { background: var(--em-dark); color: var(--em-light); }
+    .tag-coral { background: var(--coral-dark); color: var(--coral); }
+    .tag-solid { background: var(--em); color: var(--on-em); }
+    .phone { width: 100%; max-width: 280px; aspect-ratio: 9 / 19.5; border-radius: 44px; background: #000; padding: 8px; box-shadow: 0 0 0 1px var(--line2); }
+    .phone > div { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: var(--card); }
     .shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+    section { padding: clamp(64px, 9vw, 112px) 0; }
+    .grid { display: grid; gap: 16px; }
+
+    /* nav */
+    .nav { position: sticky; top: 0; z-index: 10; background: rgba(15,16,19,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { height: 64px; display: flex; align-items: center; gap: 24px; }
+    .brand { font: 700 19px var(--mono); letter-spacing: -.01em; color: var(--text); }
+    .brand span { color: var(--em); }
+    .nav-link { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .nav .pill { height: 38px; padding: 0 16px; font-size: 14px; }
+
+    /* hero */
+    .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center; padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(56px, 8vw, 104px); }
+    .hero h1 { font-size: clamp(64px, 10vw, 120px); }
+    .hero h1 em { font-style: italic; color: var(--em); }
+    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-height: 600px; }
+    .hero-phone { width: 290px; height: 600px; max-width: none; transform: translateX(-60px) rotate(-3deg); box-shadow: 0 0 0 1px var(--line2), 0 50px 100px rgba(0,0,0,.6); }
+    .alert { position: absolute; right: 0; bottom: 32px; width: 320px; border-radius: 22px; background: var(--cream); color: var(--on-cream); padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 40px 80px rgba(0,0,0,.55); transform: rotate(3deg); }
+    .alert .row { display: flex; justify-content: space-between; align-items: center; }
+    .alert .mono { color: var(--on-cream-muted); font-size: 10px; }
+    .alert .timer { font: 700 13px var(--mono); color: #B3311F; }
+    .alert .title { font-family: var(--head); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: .95; }
+    .alert .detail { font: 500 12px/1.6 var(--mono); color: var(--on-cream-muted); }
+    .alert .calls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .alert .calls span { height: 36px; border-radius: 999px; border: 1.5px solid #CFCAC0; display: flex; align-items: center; justify-content: center; font: 700 10px var(--mono); letter-spacing: .08em; }
+    .alert .calls .on { background: var(--em); border-color: var(--em); color: var(--on-em); }
+    .meter { display: flex; flex-direction: column; gap: 6px; }
+    .meter .bar { height: 8px; border-radius: 999px; background: #E2DED5; overflow: hidden; }
+    .meter .bar i { display: block; width: 28%; height: 100%; background: var(--coral); border-radius: 999px; }
+
+    /* steps */
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; }
+    .step { display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid var(--em); }
+    .step .n { font: 700 13px var(--mono); letter-spacing: .1em; color: var(--em-light); }
+    .step h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.015em; }
+    .step p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* paths */
+    .paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+    .path { border-radius: 18px; background: var(--card); border: 1px solid var(--line); padding: 16px 18px; display: flex; align-items: center; gap: 14px; }
+    .path .n { font: 700 13px var(--mono); color: var(--faint); width: 22px; }
+    .path .t { flex: 1; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
+    .path.new { border-color: var(--em); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; margin-top: 16px; }
+    .stats > div { background: var(--ground); padding: 28px; display: flex; flex-direction: column; gap: 6px; }
+    .stats b { font-family: var(--head); font-weight: 800; font-style: italic; font-size: 60px; line-height: .9; }
+    .stats span { font-size: 14px; color: var(--muted); }
+
     @media (max-width: 720px) {
-      .nav-link { display: none !important; }
-      .hero-visual { min-height: 0 !important; margin-top: 8px; flex-direction: column; gap: 0; }
-      .hero-phone { transform: none !important; }
-      .hero-ticket { position: relative !important; right: auto !important; bottom: auto !important; transform: rotate(0) !important; margin-top: -48px; width: min(320px, 100%) !important; }
+      .nav-link { display: none; }
+      .hero-visual { min-height: 0; flex-direction: column; margin-top: 8px; }
+      .hero-phone { transform: none; width: min(290px, 100%); height: auto; aspect-ratio: 9 / 19.5; }
+      .alert { position: relative; right: auto; bottom: auto; transform: rotate(0); margin-top: -64px; width: min(320px, 100%); }
     }
   </style>
 </head>
 <body>
-<div style="font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:#E8EEEC;background:#070B0A;min-height:100vh;overflow-x:hidden">
 
-<div style="position:sticky;top:0;z-index:10;background:rgba(7,11,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid #121C1A">
-<div style="max-width:1160px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:24px">
-<a href="/" style="font:700 19px 'JetBrains Mono',monospace;letter-spacing:-.01em;color:#E8EEEC">threat<span style="color:#2DD4A7">drill</span></a>
-<div style="flex:1"></div>
-<a href="#how" style="font-size:14px;font-weight:600;color:#A3B2AD" class="hov0 nav-link">How it works</a>
-<a href="#paths" style="font-size:14px;font-weight:600;color:#A3B2AD" class="hov0 nav-link">Paths</a>
-<a href="privacy.html" style="font-size:14px;font-weight:600;color:#A3B2AD" class="hov0 nav-link">Privacy</a>
-<a href="https://apps.apple.com/us/app/threatdrill/id6795619164" style="height:38px;padding:0 16px;border-radius:12px;background:#1BC49C;color:#06120D;font-size:14px;font-weight:700;display:flex;align-items:center" class="hov1">Get the app</a>
-</div>
-</div>
+<nav class="nav">
+  <div class="wrap">
+    <a href="/" class="brand">threat<span>drill</span></a>
+    <div style="flex:1"></div>
+    <a href="#shift" class="nav-link">On Shift</a>
+    <a href="#academy" class="nav-link">Academy</a>
+    <a href="privacy.html" class="nav-link">Privacy</a>
+    <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="pill pill-em">Get the app</a>
+  </div>
+</nav>
 
-<div style="position:relative;background:radial-gradient(70% 60% at 75% 10%,rgba(27,196,156,.14),transparent 70%)">
-<div style="max-width:1160px;margin:0 auto;padding:clamp(48px,8vw,96px) 24px clamp(56px,8vw,104px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:56px;align-items:center">
-<div style="display:flex;flex-direction:column;gap:24px">
-<div style="display:flex;align-items:center;gap:10px;font:700 11.5px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#2DD4A7"><span style="width:7px;height:7px;border-radius:50%;background:#2DD4A7;box-shadow:0 0 0 4px rgba(45,212,167,.18)"></span>CYBERSECURITY TRAINING · IPHONE</div>
-<h1 style="margin:0;font-size:clamp(42px,6.4vw,72px);font-weight:800;line-height:1.02;letter-spacing:-.04em;text-wrap:balance">Train on <span style="color:#2DD4A7">today's real threats</span>.</h1>
-<p style="margin:0;font-size:clamp(16px,1.6vw,18px);line-height:1.6;color:#A3B2AD;max-width:520px;text-wrap:pretty">Every day, CISA catalogs the vulnerabilities attackers are actively exploiting. Every day, ThreatDrill turns the top one into a timed incident-response drill.</p>
-<p style="margin:0;font:600 14px/1.7 'JetBrains Mono',monospace;color:#E8EEEC">Sixty seconds a decision. Answers lock. First attempt counts.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px">
-<a href="https://apps.apple.com/us/app/threatdrill/id6795619164" style="height:56px;padding:0 22px;border-radius:18px;background:#1BC49C;color:#06120D;display:flex;align-items:center;gap:12px" class="hov1">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.28z"></path></svg>
-<span style="display:flex;flex-direction:column;line-height:1.1"><span style="font-size:11px;font-weight:600">Download on the</span><span style="font-size:18px;font-weight:800;letter-spacing:-.01em">App Store</span></span>
-</a>
-<a href="#how" style="height:56px;padding:0 22px;border-radius:18px;border:1px solid #1E2B28;background:#0D1513;color:#E8EEEC;font-size:15px;font-weight:700;display:flex;align-items:center" class="hov2">See how the drill works</a>
-</div>
-<p style="margin:0;font-size:13.5px;line-height:1.6;color:#8A9A95;max-width:460px">Free on iPhone. The daily drill never costs anything; Premium unlocks every lesson.</p>
-</div>
+<div style="background:radial-gradient(70% 60% at 78% 8%,rgba(25,195,154,.13),transparent 70%)">
+<div class="wrap hero">
+  <div style="display:flex;flex-direction:column;gap:24px">
+    <div class="mono" style="color:var(--em-light);display:flex;align-items:center;gap:10px"><span style="width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px rgba(25,195,154,.2)"></span>New in 2.0 · On Shift</div>
+    <h1 class="head">Work the <em>shift.</em></h1>
+    <p style="margin:0;font-size:clamp(16px,1.6vw,18px);line-height:1.6;max-width:520px" class="muted">Six security alerts, a clock and a breach meter. Dismiss, escalate or contain each one, then read the debrief that explains every call.</p>
+    <p style="margin:0;font:600 14px/1.7 var(--mono)">Right calls build a combo. Misses fill the meter.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px">
+      <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="pill pill-em" style="height:56px">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.28z"></path></svg>
+        Download on the App Store
+      </a>
+      <a href="#shift" class="pill pill-line" style="height:56px">How a shift works</a>
+    </div>
+    <p style="margin:0;font-size:13.5px;line-height:1.6;color:var(--faint);max-width:460px">Free on iPhone. Shifts and the daily drill never cost anything; Premium unlocks every lesson.</p>
+  </div>
 
-<div class="hero-visual" style="position:relative;display:flex;justify-content:center;align-items:center;min-height:560px">
-
-<div class="hero-phone" style="width:290px;height:600px;border-radius:50px;background:#000;padding:9px;box-shadow:0 0 0 1px #1E2B28,0 50px 100px rgba(0,0,0,.6);transform:translateX(-56px) rotate(-3deg)">
-<div style="width:100%;height:100%;border-radius:41px;overflow:hidden;background:#0D1513">
-<img class="shot" src="img/home.webp" alt="ThreatDrill Home screen: today&#x27;s Daily Threat Drill" width="1320" height="2868">
-</div>
-</div>
-
-<div class="hero-ticket" style="position:absolute;right:0;bottom:24px;width:320px;border-radius:26px;background:#101A17;border:1px solid rgba(45,212,167,.35);overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.55);transform:rotate(3deg)">
-<div style="padding:20px 20px 22px;display:flex;flex-direction:column;gap:20px;background:radial-gradient(120% 90% at 50% 0%,rgba(27,196,156,.20),transparent 70%)">
-<div style="display:flex;justify-content:space-between;align-items:center"><div style="font:700 16px 'JetBrains Mono',monospace;letter-spacing:-.01em">threat<span style="color:#2DD4A7">drill</span></div><div style="font:700 10px 'JetBrains Mono',monospace;letter-spacing:.12em;color:#8A9A95">DRILL #69 · SEP 29</div></div>
-<div style="display:flex;align-items:flex-end;gap:14px">
-<div style="font:700 62px/0.85 'JetBrains Mono',monospace;letter-spacing:-.05em">3/5</div>
-<div style="font-size:12.5px;color:#8A9A95;padding-bottom:2px">Apple out-of-bounds write · KEV</div>
-</div>
-<div style="display:flex;flex-direction:column;gap:8px">
-<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;height:86px;align-items:end">
-<div style="height:92%;border-radius:8px;background:linear-gradient(180deg,#2DD4A7,#139E7D);border:1.5px solid #1BC49C"></div>
-<div style="height:74%;border-radius:8px;background:linear-gradient(180deg,#2DD4A7,#139E7D);border:1.5px solid #1BC49C"></div>
-<div style="height:58%;border-radius:8px;background:repeating-linear-gradient(135deg,rgba(240,122,106,.45) 0 3px,transparent 3px 7px);border:1.5px solid #F07A6A"></div>
-<div style="height:84%;border-radius:8px;background:linear-gradient(180deg,#2DD4A7,#139E7D);border:1.5px solid #1BC49C"></div>
-<div style="height:28%;border-radius:8px;border:1.5px dashed #3A4B47"></div>
-</div>
-<div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;font:700 9px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#5E6E69;text-align:center"><div>ASSESS</div><div>PRIOR.</div><div>REMED.</div><div>HUNT</div><div>CLOSE</div></div>
-</div>
-</div>
-<div style="position:relative;height:0;border-top:1.5px dashed #24332F;margin:0 18px"><div style="position:absolute;left:-32px;top:-12px;width:24px;height:24px;border-radius:50%;background:#070B0A;border:1px solid rgba(45,212,167,.35)"></div><div style="position:absolute;right:-32px;top:-12px;width:24px;height:24px;border-radius:50%;background:#070B0A;border:1px solid rgba(45,212,167,.35)"></div></div>
-<div style="padding:14px 20px 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
-<div style="display:flex;flex-direction:column;gap:2px"><div style="font:700 15px 'JetBrains Mono',monospace">22s</div><div style="font-size:11px;color:#8A9A95">avg decision</div></div>
-<div style="display:flex;flex-direction:column;gap:2px"><div style="font:700 15px 'JetBrains Mono',monospace">23</div><div style="font-size:11px;color:#8A9A95">day streak</div></div>
-<div style="display:flex;align-items:center;justify-content:flex-end;font:600 10.5px 'JetBrains Mono',monospace;color:#2DD4A7">threatdrill.app</div>
-</div>
-</div>
-</div>
+  <div class="hero-visual">
+    <div class="phone hero-phone"><div><img class="shot" src="img/shift.png" alt="The Shift desk: rank, start a shift and recent shifts" width="921" height="2000"></div></div>
+    <div class="alert" aria-hidden="true">
+      <div class="row"><span class="mono">Alert 3 / 6 · Verdict</span><span class="timer">00:14</span></div>
+      <div class="title">Sign-in from a new country after an MFA reset</div>
+      <div class="detail">user: j.ortiz · 03:12 local<br>source: unfamiliar ISP · new device</div>
+      <div class="calls"><span>Dismiss</span><span>Escalate</span><span class="on">Contain</span></div>
+      <div class="meter"><div class="row"><span class="mono">Breach</span><span class="mono">28%</span></div><div class="bar"><i></i></div></div>
+    </div>
+  </div>
 </div>
 </div>
 
-<div style="max-width:1160px;margin:0 auto;padding:0 24px clamp(64px,9vw,112px)">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
-<div style="display:flex;flex-direction:column;gap:14px;align-items:center">
-<div style="width:100%;max-width:280px;aspect-ratio:9/19.5;border-radius:44px;background:#000;padding:8px;box-shadow:0 0 0 1px #1E2B28"><div style="width:100%;height:100%;border-radius:36px;overflow:hidden"><img class="shot" src="img/learn.webp" alt="Learn tab: nine learning paths" width="1320" height="2868"></div></div>
-<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#8A9A95">LEARN</div>
-</div>
-<div style="display:flex;flex-direction:column;gap:14px;align-items:center">
-<div style="width:100%;max-width:280px;aspect-ratio:9/19.5;border-radius:44px;background:#000;padding:8px;box-shadow:0 0 0 1px rgba(45,212,167,.35)"><div style="width:100%;height:100%;border-radius:36px;overflow:hidden"><img class="shot" src="img/home.webp" alt="Home: daily drill, streak and threat pulse" width="1320" height="2868"></div></div>
-<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#2DD4A7">HOME</div>
-</div>
-<div style="display:flex;flex-direction:column;gap:14px;align-items:center">
-<div style="width:100%;max-width:280px;aspect-ratio:9/19.5;border-radius:44px;background:#000;padding:8px;box-shadow:0 0 0 1px #1E2B28"><div style="width:100%;height:100%;border-radius:36px;overflow:hidden"><img class="shot" src="img/drill.webp" alt="A Daily Threat Drill decision with the countdown ring" width="1320" height="2868"></div></div>
-<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#8A9A95">DAILY DRILL</div>
-</div>
-</div>
+<div class="wrap" style="padding-bottom:clamp(64px,9vw,112px)">
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;justify-items:center">
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;width:100%"><div class="phone" style="box-shadow:0 0 0 1px var(--em)"><div><img class="shot" src="img/alert.png" alt="An alert mid-shift with the countdown and breach meter" width="921" height="2000" loading="lazy"></div></div><div class="mono" style="color:var(--em-light)">On the clock</div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;width:100%"><div class="phone"><div><img class="shot" src="img/debrief.png" alt="The shift debrief explaining every call" width="921" height="2000" loading="lazy"></div></div><div class="mono muted">Debrief</div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;width:100%"><div class="phone"><div><img class="shot" src="img/academy.png" alt="Academy: learning paths, lessons and the daily drill" width="921" height="2000" loading="lazy"></div></div><div class="mono muted">Academy</div></div>
+    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;width:100%"><div class="phone"><div><img class="shot" src="img/intel.png" alt="Intel: the daily briefing of live security headlines" width="921" height="2000" loading="lazy"></div></div><div class="mono muted">Intel</div></div>
+  </div>
 </div>
 
-<div style="max-width:1160px;margin:0 auto;padding:0 24px clamp(72px,10vw,128px)">
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px">
-<div style="border-radius:24px;background:#0D1513;border:1px solid #1E2B28;padding:28px;display:flex;flex-direction:column;gap:12px">
-<div style="display:flex;align-items:center;gap:8px;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#2DD4A7"><span style="width:6px;height:6px;border-radius:50%;background:#2DD4A7"></span>LIVE</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:pretty">Real threat intelligence, not stale examples</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">Live CISA Known Exploited Vulnerabilities with real CVSS severity from NVD, plus security headlines from trusted outlets — served through our backend, updated all day.</p>
-</div>
-<div style="border-radius:24px;background:linear-gradient(160deg,#173A31 0%,#0D1513 62%);border:1px solid rgba(45,212,167,.35);padding:28px;display:flex;flex-direction:column;gap:12px">
-<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#2DD4A7">DAILY DRILL</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:pretty">One scenario a day. Everyone gets the same one.</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">An incident-response simulation generated from the day's threat. Timed decisions, locked answers, expert rationale — and a spoiler-free result you can share anywhere.</p>
-</div>
-<div style="border-radius:24px;background:#0D1513;border:1px solid #1E2B28;padding:28px;display:flex;flex-direction:column;gap:12px">
-<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#2DD4A7">LEARN</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:pretty">Nine paths, exam-aligned</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">47 full-depth lessons across nine paths. Seven core paths align to CompTIA Security+ (SY0-701) objectives — fundamentals, networking, cloud, AppSec, governance, industrial/OT — and two advanced tracks align to the CISSP and CISA exam domains, written from the leader’s and the auditor’s seat.</p>
-</div>
-<div style="border-radius:24px;background:#0D1513;border:1px solid #1E2B28;padding:28px;display:flex;flex-direction:column;gap:12px">
-<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#2DD4A7">PRACTICE</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:pretty">2,350 exam-grade questions</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">Every lesson has a deep question bank; every path ends in a final assessment. Fresh draws and shuffled options every attempt — you can't memorize your way through.</p>
-</div>
-<div style="border-radius:24px;background:#0D1513;border:1px solid #1E2B28;padding:28px;display:flex;flex-direction:column;gap:12px">
-<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#2DD4A7">CAREER</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:pretty">Badges that go on LinkedIn</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">Complete a path and pass its final to earn a badge and certificate — with one-tap “Add to LinkedIn profile.” Honest wording, always: course completion, not certification.</p>
-</div>
-<div style="border-radius:24px;background:#0D1513;border:1px solid #1E2B28;padding:28px;display:flex;flex-direction:column;gap:12px">
-<div style="font:700 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:#2DD4A7">FREE</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.02em;text-wrap:pretty">The daily drill is free. Forever.</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">Free tier: the Daily Threat Drill, live threat intel, streaks, and the first lesson of every path. Premium unlocks everything else.</p>
-</div>
-</div>
+<section id="shift" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h2 class="head" style="font-size:clamp(44px,6vw,72px)">How a shift works</h2>
+      <p style="margin:0;font-size:17px" class="muted">A few minutes on the desk. Every alert teaches something.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">01</div>
+        <h3>Clock in</h3>
+        <p>Your queue fills with six alerts, alerts you haven't seen yet first. Each one is a short case to read and decide on.</p>
+      </div>
+      <div class="step">
+        <div class="n">02</div>
+        <h3>Make the call</h3>
+        <p>Verdict alerts give you 20 seconds. Puzzles give you 40: find the intrusion in a log, the firewall rule that let traffic in, or the tells in a phishing email.</p>
+        <div class="chips"><span class="tag tag-em">VERDICT</span><span class="tag tag-em">LOG</span><span class="tag tag-em">FIREWALL RULE</span><span class="tag tag-em">PHISHING EMAIL</span></div>
+      </div>
+      <div class="step">
+        <div class="n">03</div>
+        <h3>Debrief and rank up</h3>
+        <p>See why each call was right or wrong, open the lesson behind the one that got through, and earn XP to climb from Intern to CISO.</p>
+        <div class="chips"><span class="tag tag-em">+ XP</span><span class="tag tag-coral">BREACH 100 = SHIFT LOST</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
+      <div class="card" style="background:var(--cream);border-color:var(--cream)">
+        <div class="mono" style="color:var(--on-cream-muted)">Daily drill</div>
+        <h3 style="color:var(--on-cream)">One scenario a day, built from the day's real threat</h3>
+        <p style="color:var(--on-cream-muted)">An incident-response drill from the newest actively exploited vulnerability in CISA's catalog. Five timed decisions, locked answers, and a spoiler-free result to share.</p>
+        <div class="chips"><span class="tag" style="background:#E2DED5;color:var(--on-cream)">ASSESS</span><span class="tag" style="background:#E2DED5;color:var(--on-cream)">PRIORITIZE</span><span class="tag" style="background:#E2DED5;color:var(--on-cream)">REMEDIATE</span><span class="tag" style="background:#E2DED5;color:var(--on-cream)">HUNT</span><span class="tag" style="background:#E2DED5;color:var(--on-cream)">CLOSE OUT</span></div>
+      </div>
+      <div class="card">
+        <div class="mono" style="color:var(--em-light);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--em)"></span>Live intel</div>
+        <h3>Real threat intelligence, not stale examples</h3>
+        <p>Live CISA Known Exploited Vulnerabilities with real CVSS severity from NVD, plus security headlines from trusted outlets, served through our backend and updated all day.</p>
+      </div>
+      <div class="card">
+        <div class="mono" style="color:var(--em-light)">Academy</div>
+        <h3>Ten paths, 53 full-depth lessons</h3>
+        <p>From fundamentals, networking, cloud and AppSec to governance and industrial/OT, two advanced leadership and audit tracks, and the new AI &amp; LLM Security path.</p>
+      </div>
+      <div class="card">
+        <div class="mono" style="color:var(--em-light)">Practice</div>
+        <h3>2,550 exam-grade questions</h3>
+        <p>Every lesson has a deep question bank and every path ends in a final assessment. Fresh draws and shuffled options on every attempt.</p>
+      </div>
+      <div class="card">
+        <div class="mono" style="color:var(--em-light)">Badges</div>
+        <h3>Badges you can add to LinkedIn</h3>
+        <p>Finish a path and pass its final to earn a badge and certificate, with a one-tap "Add to LinkedIn profile." Honest wording, always: course completion, not certification.</p>
+      </div>
+      <div class="card">
+        <div class="mono" style="color:var(--em-light)">Free</div>
+        <h3>Shifts and the daily drill are free</h3>
+        <p>Free tier: On Shift, the Daily Threat Drill, live threat intel, streaks, and the first lesson of every path. Premium unlocks everything else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="academy" style="padding-top:0">
+  <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <h2 class="head" style="font-size:clamp(44px,6vw,72px)">The learning paths</h2>
+      <p style="margin:0;font-size:17px" class="muted">Structured, sequential, and honestly labeled.</p>
+    </div>
+    <div class="paths">
+      <div class="path"><div class="n">01</div><div class="t">Security Fundamentals</div><span class="tag tag-em">SECURITY+</span></div>
+      <div class="path"><div class="n">02</div><div class="t">SOC Analyst</div><span class="tag tag-em">SECURITY+</span></div>
+      <div class="path"><div class="n">03</div><div class="t">Network &amp; Infrastructure</div><span class="tag tag-em">SECURITY+</span></div>
+      <div class="path"><div class="n">04</div><div class="t">Cloud Security</div><span class="tag tag-em">SECURITY+</span></div>
+      <div class="path"><div class="n">05</div><div class="t">Web &amp; AppSec</div><span class="tag tag-em">SECURITY+</span></div>
+      <div class="path"><div class="n">06</div><div class="t">Governance &amp; Risk</div><span class="tag tag-em">SECURITY+</span></div>
+      <div class="path"><div class="n">07</div><div class="t">Industrial / OT</div><span class="tag tag-em">SECURITY+</span></div>
+      <div class="path"><div class="n">08</div><div class="t">Security Leadership &amp; Architecture</div><span class="tag tag-solid">CISSP-ALIGNED</span></div>
+      <div class="path"><div class="n">09</div><div class="t">IS Audit &amp; Assurance</div><span class="tag tag-solid">CISA-ALIGNED</span></div>
+      <div class="path new"><div class="n">10</div><div class="t">AI &amp; LLM Security</div><span class="tag tag-coral">NEW</span></div>
+    </div>
+    <div class="stats">
+      <div><b>10</b><span>learning paths</span></div>
+      <div><b>53</b><span>full-depth lessons</span></div>
+      <div><b>2,550</b><span>exam-grade questions</span></div>
+      <div><b style="color:var(--em)">6</b><span>alerts every shift</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap" style="padding-bottom:clamp(64px,9vw,112px)">
+  <div style="border-radius:28px;background:var(--cream);color:var(--on-cream);padding:clamp(40px,6vw,72px) 28px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
+    <div class="brand" style="color:var(--on-cream);font-size:22px">threat<span style="color:#0A6650">drill</span></div>
+    <h2 class="head" style="font-size:clamp(48px,7vw,88px)">Your shift starts now.</h2>
+    <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="pill" style="background:var(--on-cream);color:var(--cream);height:56px">Download on the App Store</a>
+    <div style="font-size:13.5px;color:var(--on-cream-muted)">Free on iPhone. Shifts and the daily drill never cost anything; Premium unlocks every lesson.</div>
+  </div>
 </div>
 
-<div id="how" style="border-top:1px solid #121C1A;border-bottom:1px solid #121C1A;background:#0B1210">
-<div style="max-width:1160px;margin:0 auto;padding:clamp(64px,9vw,112px) 24px;display:flex;flex-direction:column;gap:48px">
-<div style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1.08;letter-spacing:-.035em">How the drill works</h2>
-<p style="margin:0;font-size:17px;color:#A3B2AD">Three minutes a day, pressure included.</p>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px">
-<div style="display:flex;flex-direction:column;gap:14px;padding-top:20px;border-top:2px solid #1BC49C">
-<div style="font:700 13px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#2DD4A7">01</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;letter-spacing:-.02em">The day's threat arrives</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">ThreatDrill builds a scenario from the newest actively-exploited vulnerability in CISA's catalog. You're the analyst on duty.</p>
-</div>
-<div style="display:flex;flex-direction:column;gap:14px;padding-top:20px;border-top:2px solid #1BC49C">
-<div style="font:700 13px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#2DD4A7">02</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;letter-spacing:-.02em">Five decisions, 60 seconds each</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">Assess, prioritize, remediate, hunt, close out. Answers lock when you commit — and running out of time is a decision too.</p>
-<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
-<span style="padding:5px 9px;border-radius:8px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.1em">ASSESS</span>
-<span style="padding:5px 9px;border-radius:8px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.1em">PRIORITIZE</span>
-<span style="padding:5px 9px;border-radius:8px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.1em">REMEDIATE</span>
-<span style="padding:5px 9px;border-radius:8px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.1em">HUNT</span>
-<span style="padding:5px 9px;border-radius:8px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 10px 'JetBrains Mono',monospace;letter-spacing:.1em">CLOSE OUT</span>
-</div>
-</div>
-<div style="display:flex;flex-direction:column;gap:14px;padding-top:20px;border-top:2px solid #1BC49C">
-<div style="font:700 13px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#2DD4A7">03</div>
-<h3 style="margin:0;font-size:21px;font-weight:700;letter-spacing:-.02em">Score, learn, share</h3>
-<p style="margin:0;font-size:15px;line-height:1.6;color:#A3B2AD;text-wrap:pretty">Expert rationale on every choice, a result card built for sharing, and a streak that's waiting for you tomorrow.</p>
-</div>
-</div>
-</div>
-</div>
+<footer style="border-top:1px solid var(--line)">
+  <div class="wrap" style="padding-top:40px;padding-bottom:48px;display:flex;flex-direction:column;gap:20px">
+    <p style="margin:0;font-size:12.5px;line-height:1.7;color:var(--faint);max-width:880px">ThreatDrill badges and certificates recognize completion of in-app training only — they are not professional certifications and imply no accreditation. Learning paths reference CompTIA Security+ (SY0-701), ISC2 CISSP, and ISACA CISA exam outlines as independent study aids; ThreatDrill is not affiliated with or endorsed by CompTIA, ISC2, or ISACA. Shift alerts are fictional training scenarios. Live threat data is drawn from the CISA Known Exploited Vulnerabilities catalog and the National Vulnerability Database (public data); ThreatDrill is not affiliated with CISA or NIST.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px;color:var(--muted)">
+      <span class="brand" style="font-size:14px">threat<span>drill</span></span>
+      <span>© 2026 ThreatDrill</span>
+      <div style="flex:1"></div>
+      <a href="privacy.html" style="color:var(--muted)">Privacy Policy</a>
+      <a href="mailto:support@threatdrill.app" style="color:var(--muted)">Support</a>
+    </div>
+  </div>
+</footer>
 
-<div id="paths" style="max-width:1160px;margin:0 auto;padding:clamp(64px,9vw,112px) 24px;display:flex;flex-direction:column;gap:40px">
-<div style="display:flex;flex-direction:column;gap:12px">
-<h2 style="margin:0;font-size:clamp(32px,4.4vw,48px);font-weight:800;line-height:1.08;letter-spacing:-.035em">The learning paths</h2>
-<p style="margin:0;font-size:17px;color:#A3B2AD">Structured, sequential, and honestly labeled.</p>
-</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:10px">
-<div style="border-radius:18px;background:#0D1513;border:1px solid #1E2B28;padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">01</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">Security Fundamentals</div>
-<div style="padding:4px 8px;border-radius:7px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">SECURITY+</div>
-</div>
-<div style="border-radius:18px;background:#0D1513;border:1px solid #1E2B28;padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">02</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">SOC Analyst</div>
-<div style="padding:4px 8px;border-radius:7px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">SECURITY+</div>
-</div>
-<div style="border-radius:18px;background:#0D1513;border:1px solid #1E2B28;padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">03</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">Network &amp; Infrastructure</div>
-<div style="padding:4px 8px;border-radius:7px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">SECURITY+</div>
-</div>
-<div style="border-radius:18px;background:#0D1513;border:1px solid #1E2B28;padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">04</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">Cloud Security</div>
-<div style="padding:4px 8px;border-radius:7px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">SECURITY+</div>
-</div>
-<div style="border-radius:18px;background:#0D1513;border:1px solid #1E2B28;padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">05</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">Web &amp; AppSec</div>
-<div style="padding:4px 8px;border-radius:7px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">SECURITY+</div>
-</div>
-<div style="border-radius:18px;background:#0D1513;border:1px solid #1E2B28;padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">06</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">Governance &amp; Risk</div>
-<div style="padding:4px 8px;border-radius:7px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">SECURITY+</div>
-</div>
-<div style="border-radius:18px;background:#0D1513;border:1px solid #1E2B28;padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">07</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">Industrial / OT</div>
-<div style="padding:4px 8px;border-radius:7px;background:rgba(27,196,156,.12);color:#2DD4A7;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">SECURITY+</div>
-</div>
-<div style="border-radius:18px;background:#0D1513;border:1px solid rgba(45,212,167,.35);padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">08</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">Security Leadership &amp; Architecture</div>
-<div style="padding:4px 8px;border-radius:7px;background:#1BC49C;color:#06120D;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">CISSP-ALIGNED</div>
-</div>
-<div style="border-radius:18px;background:#0D1513;border:1px solid rgba(45,212,167,.35);padding:16px 18px;display:flex;align-items:center;gap:14px">
-<div style="font:700 13px 'JetBrains Mono',monospace;color:#5E6E69;width:22px">09</div>
-<div style="flex:1;font-size:15.5px;font-weight:700;line-height:1.3">IS Audit &amp; Assurance</div>
-<div style="padding:4px 8px;border-radius:7px;background:#1BC49C;color:#06120D;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.08em;white-space:nowrap">CISA-ALIGNED</div>
-</div>
-</div>
-
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:1px;background:#1E2B28;border:1px solid #1E2B28;border-radius:24px;overflow:hidden;margin-top:16px">
-<div style="background:#070B0A;padding:28px;display:flex;flex-direction:column;gap:6px"><div style="font:700 44px/1 'JetBrains Mono',monospace;letter-spacing:-.04em">9</div><div style="font-size:14px;color:#8A9A95">learning paths</div></div>
-<div style="background:#070B0A;padding:28px;display:flex;flex-direction:column;gap:6px"><div style="font:700 44px/1 'JetBrains Mono',monospace;letter-spacing:-.04em">47</div><div style="font-size:14px;color:#8A9A95">full-depth lessons</div></div>
-<div style="background:#070B0A;padding:28px;display:flex;flex-direction:column;gap:6px"><div style="font:700 44px/1 'JetBrains Mono',monospace;letter-spacing:-.04em">2,350</div><div style="font-size:14px;color:#8A9A95">exam-grade questions</div></div>
-<div style="background:#070B0A;padding:28px;display:flex;flex-direction:column;gap:6px"><div style="font:700 44px/1 'JetBrains Mono',monospace;letter-spacing:-.04em;color:#2DD4A7">1</div><div style="font-size:14px;color:#8A9A95">new drill, every day</div></div>
-</div>
-
-</div>
-
-<div style="max-width:1160px;margin:0 auto;padding:0 24px clamp(64px,9vw,112px)">
-<div style="border-radius:28px;border:1px solid rgba(45,212,167,.35);background:radial-gradient(90% 120% at 50% 0%,rgba(27,196,156,.18),transparent 70%),#0D1513;padding:clamp(36px,6vw,64px) 28px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
-<div style="font:700 22px 'JetBrains Mono',monospace;letter-spacing:-.01em">threat<span style="color:#2DD4A7">drill</span></div>
-<h2 style="margin:0;font-size:clamp(28px,4vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em;text-wrap:balance">Train on <span style="color:#2DD4A7">today's real threats</span>.</h2>
-<a href="https://apps.apple.com/us/app/threatdrill/id6795619164" style="height:56px;padding:0 24px;border-radius:18px;background:#1BC49C;color:#06120D;font-size:16px;font-weight:700;display:flex;align-items:center" class="hov1">Download on the App Store</a>
-<div style="font-size:13.5px;color:#8A9A95">Free on iPhone. The daily drill never costs anything; Premium unlocks every lesson.</div>
-</div>
-</div>
-
-<div style="border-top:1px solid #121C1A">
-<div style="max-width:1160px;margin:0 auto;padding:40px 24px 48px;display:flex;flex-direction:column;gap:20px">
-<p style="margin:0;font-size:12.5px;line-height:1.7;color:#5E6E69;max-width:880px;text-wrap:pretty">ThreatDrill badges and certificates recognize completion of in-app training only — they are not professional certifications and imply no accreditation. Learning paths reference CompTIA Security+ (SY0-701), ISC2 CISSP, and ISACA CISA exam outlines as independent study aids; ThreatDrill is not affiliated with or endorsed by CompTIA, ISC2, or ISACA. Live threat data is drawn from the CISA Known Exploited Vulnerabilities catalog and the National Vulnerability Database (public data); ThreatDrill is not affiliated with CISA or NIST.</p>
-<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px;color:#8A9A95">
-<span style="font:700 14px 'JetBrains Mono',monospace;color:#E8EEEC">threat<span style="color:#2DD4A7">drill</span></span>
-<span>© 2026 ThreatDrill</span>
-<div style="flex:1"></div>
-<a href="privacy.html" style="color:#A3B2AD">Privacy Policy</a>
-<a href="mailto:support@threatdrill.app" style="color:#A3B2AD">Support</a>
-</div>
-</div>
-</div>
-
-</div>
 </body>
 </html>
