@@ -1,281 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ThreatDrill — Work the security shift</title>
-  <meta name="description" content="Cybersecurity training for iPhone. Work a timed shift of security alerts, take a daily drill built from the day's real CISA KEV threat, and study 53 lessons across 10 paths, including AI &amp; LLM Security." />
-  <meta property="og:title" content="ThreatDrill — Work the security shift" />
-  <meta property="og:description" content="Triage security alerts against the clock, learn from every call. Live CISA KEV intel, a daily drill, 10 learning paths and 2,550 questions." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://threatdrill.app" />
-  <meta property="og:image" content="https://threatdrill.app/img/shift.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#0F1013" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="apple-itunes-app" content="app-id=6795619164" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <style>
-    /* Landing page 2.0 — "Signal" design, matching the app. */
-    :root {
-      --ground: #0F1013; --card: #191B20; --line: #2A2D34; --line2: #3A3D45;
-      --text: #F4F1EA; --muted: #A4A7AE; --faint: #6E717A;
-      --cream: #F4F1EA; --on-cream: #0F1013; --on-cream-muted: #55585F;
-      --em: #19C39A; --on-em: #05211B; --em-light: #4FE3BD; --em-dark: #123B31;
-      --coral: #FF5A45; --on-coral: #2A0A05; --coral-dark: #43201B;
-      --head: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-      --mono: 'JetBrains Mono', ui-monospace, monospace;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--ground); color: var(--text); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-    a { color: var(--em-light); text-decoration: none; }
-    a:hover { color: var(--text); }
-    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
-    .head { font-family: var(--head); font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: -.005em; line-height: .92; margin: 0; }
-    .mono { font-family: var(--mono); font-weight: 700; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
-    .muted { color: var(--muted); }
-    .pill { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 700; font-size: 15px; }
-    .pill-em { background: var(--em); color: var(--on-em); }
-    .pill-em:hover { background: var(--em-light); color: var(--on-em); }
-    .pill-line { border: 1px solid var(--line2); color: var(--text); }
-    .pill-line:hover { border-color: var(--em); color: var(--text); }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 26px; display: flex; flex-direction: column; gap: 12px; }
-    .card h3 { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; letter-spacing: -.015em; }
-    .card p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
-    .tag { display: inline-block; padding: 5px 10px; border-radius: 999px; font: 700 10px var(--mono); letter-spacing: .1em; }
-    .tag-em { background: var(--em-dark); color: var(--em-light); }
-    .tag-coral { background: var(--coral-dark); color: var(--coral); }
-    .tag-solid { background: var(--em); color: var(--on-em); }
-    .phone { width: 100%; max-width: 280px; aspect-ratio: 9 / 19.5; border-radius: 44px; background: #000; padding: 8px; box-shadow: 0 0 0 1px var(--line2); }
-    .phone > div { width: 100%; height: 100%; border-radius: 36px; overflow: hidden; background: var(--card); }
-    .shot { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    section { padding: clamp(64px, 9vw, 112px) 0; }
-    .grid { display: grid; gap: 16px; }
-
-    /* nav */
-    .nav { position: sticky; top: 0; z-index: 10; background: rgba(15,16,19,.85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
-    .nav .wrap { height: 64px; display: flex; align-items: center; gap: 24px; }
-    .brand { font: 700 19px var(--mono); letter-spacing: -.01em; color: var(--text); }
-    .brand span { color: var(--em); }
-    .nav-link { font-size: 14px; font-weight: 600; color: var(--muted); }
-    .nav .pill { height: 38px; padding: 0 16px; font-size: 14px; }
-
-    /* hero */
-    .hero { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center; padding-top: clamp(48px, 8vw, 96px); padding-bottom: clamp(56px, 8vw, 104px); }
-    .hero h1 { font-size: clamp(64px, 10vw, 120px); }
-    .hero h1 em { font-style: italic; color: var(--em); }
-    .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; min-height: 600px; }
-    .hero-phone { width: 290px; height: 600px; max-width: none; transform: translateX(-60px) rotate(-3deg); box-shadow: 0 0 0 1px var(--line2), 0 50px 100px rgba(0,0,0,.6); }
-    .alert { position: absolute; right: 0; bottom: 32px; width: 320px; border-radius: 22px; background: var(--cream); color: var(--on-cream); padding: 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 40px 80px rgba(0,0,0,.55); transform: rotate(3deg); }
-    .alert .row { display: flex; justify-content: space-between; align-items: center; }
-    .alert .mono { color: var(--on-cream-muted); font-size: 10px; }
-    .alert .timer { font: 700 13px var(--mono); color: #B3311F; }
-    .alert .title { font-family: var(--head); font-weight: 800; font-style: italic; text-transform: uppercase; font-size: 30px; line-height: .95; }
-    .alert .detail { font: 500 12px/1.6 var(--mono); color: var(--on-cream-muted); }
-    .alert .calls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
-    .alert .calls span { height: 36px; border-radius: 999px; border: 1.5px solid #CFCAC0; display: flex; align-items: center; justify-content: center; font: 700 10px var(--mono); letter-spacing: .08em; }
-    .alert .calls .on { background: var(--em); border-color: var(--em); color: var(--on-em); }
-    .meter { display: flex; flex-direction: column; gap: 6px; }
-    .meter .bar { height: 8px; border-radius: 999px; background: #E2DED5; overflow: hidden; }
-    .meter .bar i { display: block; width: 28%; height: 100%; background: var(--coral); border-radius: 999px; }
-
-    /* steps */
-    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px; }
-    .step { display: flex; flex-direction: column; gap: 14px; padding-top: 20px; border-top: 2px solid var(--em); }
-    .step .n { font: 700 13px var(--mono); letter-spacing: .1em; color: var(--em-light); }
-    .step h3 { margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -.015em; }
-    .step p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
-    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-
-    /* paths */
-    .paths { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 10px; }
-    .path { border-radius: 18px; background: var(--card); border: 1px solid var(--line); padding: 16px 18px; display: flex; align-items: center; gap: 14px; }
-    .path .n { font: 700 13px var(--mono); color: var(--faint); width: 22px; }
-    .path .t { flex: 1; font-size: 15.5px; font-weight: 700; line-height: 1.3; }
-    .path.new { border-color: var(--em); }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 22px; overflow: hidden; margin-top: 16px; }
-    .stats > div { background: var(--ground); padding: 28px; display: flex; flex-direction: column; gap: 6px; }
-    .stats b { font-family: var(--head); font-weight: 800; font-style: italic; font-size: 60px; line-height: .9; }
-    .stats span { font-size: 14px; color: var(--muted); }
-
-    @media (max-width: 720px) {
-      .nav-link { display: none; }
-      .hero-visual { min-height: 0; flex-direction: column; margin-top: 8px; }
-      .hero-phone { transform: none; width: min(290px, 100%); height: auto; aspect-ratio: 9 / 19.5; }
-      .alert { position: relative; right: auto; bottom: auto; transform: rotate(0); margin-top: -64px; width: min(320px, 100%); }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ThreatDrill — Learn cybersecurity by solving cases</title>
+  <meta name="description" content="Play a cybersecurity case in your browser. Investigate a suspicious email, check access logs, or recover a ferry’s booking data. Keep learning with ThreatDrill on iPhone.">
+  <link rel="canonical" href="https://threatdrill.app/">
+  <meta name="apple-itunes-app" content="app-id=6795619164">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ThreatDrill">
+  <meta property="og:title" content="ThreatDrill — Cybersecurity you can play.">
+  <meta property="og:description" content="Which backup would you trust? Try a three-decision case in your browser, then take the next shift on iPhone.">
+  <meta property="og:url" content="https://threatdrill.app/">
+  <meta property="og:image" content="https://threatdrill.app/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ThreatDrill. Cybersecurity you can play.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.png">
+  <link rel="preload" href="assets/jakarta.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script src="cases.js" defer></script>
+  <script src="site.js" defer></script>
 </head>
 <body>
-
-<nav class="nav">
-  <div class="wrap">
-    <a href="/" class="brand">threat<span>drill</span></a>
-    <div style="flex:1"></div>
-    <a href="#shift" class="nav-link">On Shift</a>
-    <a href="#academy" class="nav-link">Academy</a>
-    <a href="privacy.html" class="nav-link">Privacy</a>
-    <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="pill pill-em">Get the app</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.28z"></path></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 4.9Q5 1.7 8 3.4L20 10.6Q22 12 20 13.4L8 20.6Q5 22.3 5 19Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap bar">
+    <a href="./" class="brand"><img src="assets/icon.png" width="44" height="44" alt="">ThreatDrill</a>
+    <nav aria-label="Main navigation" id="menu">
+      <a href="#cases">Cases</a><a href="#tour">App tour</a><a href="#academy">Academy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn lime install" href="https://apps.apple.com/us/app/threatdrill/id6795619164"><svg aria-hidden="true" class="i apple"><use href="#i-apple"/></svg>Get the app</a>
+    <button class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" class="i menu"><use href="#i-menu"/></svg></button>
   </div>
-</nav>
-
-<div style="background:radial-gradient(70% 60% at 78% 8%,rgba(25,195,154,.13),transparent 70%)">
-<div class="wrap hero">
-  <div style="display:flex;flex-direction:column;gap:24px">
-    <div class="mono" style="color:var(--em-light);display:flex;align-items:center;gap:10px"><span style="width:7px;height:7px;border-radius:50%;background:var(--em);box-shadow:0 0 0 4px rgba(25,195,154,.2)"></span>New in 2.0 · On Shift</div>
-    <h1 class="head">Work the <em>shift.</em></h1>
-    <p style="margin:0;font-size:clamp(16px,1.6vw,18px);line-height:1.6;max-width:520px" class="muted">Six security alerts, a clock and a breach meter. Dismiss, escalate or contain each one, then read the debrief that explains every call.</p>
-    <p style="margin:0;font:600 14px/1.7 var(--mono)">Right calls build a combo. Misses fill the meter.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:4px">
-      <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="pill pill-em" style="height:56px">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.75 2.28-1.6 2.78-.41 6.89 1.15 9.14.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.39-.92-2.41-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.05-.52 2.69-1.28z"></path></svg>
-        Download on the App Store
-      </a>
-      <a href="#shift" class="pill pill-line" style="height:56px">How a shift works</a>
-    </div>
-    <p style="margin:0;font-size:13.5px;line-height:1.6;color:var(--faint);max-width:460px">Free on iPhone. Shifts and the daily drill never cost anything; Premium unlocks every lesson.</p>
-  </div>
-
-  <div class="hero-visual">
-    <div class="phone hero-phone"><div><img class="shot" src="img/shift.png" alt="The Shift desk: rank, start a shift and recent shifts" width="921" height="2000"></div></div>
-    <div class="alert" aria-hidden="true">
-      <div class="row"><span class="mono">Alert 3 / 6 · Verdict</span><span class="timer">00:14</span></div>
-      <div class="title">Sign-in from a new country after an MFA reset</div>
-      <div class="detail">user: j.ortiz · 03:12 local<br>source: unfamiliar ISP · new device</div>
-      <div class="calls"><span>Dismiss</span><span>Escalate</span><span class="on">Contain</span></div>
-      <div class="meter"><div class="row"><span class="mono">Breach</span><span class="mono">28%</span></div><div class="bar"><i></i></div></div>
-    </div>
-  </div>
-</div>
-</div>
-
-<div class="wrap" style="padding-bottom:clamp(64px,9vw,112px)">
-  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:24px;justify-items:center">
-    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;width:100%"><div class="phone" style="box-shadow:0 0 0 1px var(--em)"><div><img class="shot" src="img/alert.png" alt="An alert mid-shift with the countdown and breach meter" width="921" height="2000" loading="lazy"></div></div><div class="mono" style="color:var(--em-light)">On the clock</div></div>
-    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;width:100%"><div class="phone"><div><img class="shot" src="img/debrief.png" alt="The shift debrief explaining every call" width="921" height="2000" loading="lazy"></div></div><div class="mono muted">Debrief</div></div>
-    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;width:100%"><div class="phone"><div><img class="shot" src="img/academy.png" alt="Academy: learning paths, lessons and the daily drill" width="921" height="2000" loading="lazy"></div></div><div class="mono muted">Academy</div></div>
-    <div style="display:flex;flex-direction:column;gap:14px;align-items:center;width:100%"><div class="phone"><div><img class="shot" src="img/intel.png" alt="Intel: the daily briefing of live security headlines" width="921" height="2000" loading="lazy"></div></div><div class="mono muted">Intel</div></div>
-  </div>
-</div>
-
-<section id="shift" style="background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-  <div class="wrap" style="display:flex;flex-direction:column;gap:48px">
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <h2 class="head" style="font-size:clamp(44px,6vw,72px)">How a shift works</h2>
-      <p style="margin:0;font-size:17px" class="muted">A few minutes on the desk. Every alert teaches something.</p>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="n">01</div>
-        <h3>Clock in</h3>
-        <p>Your queue fills with six alerts, alerts you haven't seen yet first. Each one is a short case to read and decide on.</p>
+</header>
+<main id="main">
+  <section class="hero" id="cases" aria-labelledby="hero-title">
+    <div class="wrap hero-layout">
+      <div class="intro">
+        <div class="eyebrow"><span class="pulse"></span> Case preview <span class="slash">/</span> v2.0.2</div>
+        <h1 id="hero-title">Cybersecurity<br><em>you can play.</em></h1>
+        <p class="lede">Spot a phishing email, trace a late-night entry, or save a ferry’s booking system. Make the call and learn from every decision.</p>
+        <div class="actions">
+          <button class="btn lime try" data-play><svg aria-hidden="true" class="i play"><use href="#i-play"/></svg>Play a case</button>
+          <a class="btn download" href="https://apps.apple.com/us/app/threatdrill/id6795619164"><svg aria-hidden="true" class="i apple"><use href="#i-apple"/></svg><span>Download on the<strong>App Store</strong></span></a>
+        </div>
+        <div class="fine intro-note">Free to play here. No sign-up needed.</div>
+        <noscript>Enable JavaScript to play the case previews here.</noscript>
       </div>
-      <div class="step">
-        <div class="n">02</div>
-        <h3>Make the call</h3>
-        <p>Verdict alerts give you 20 seconds. Puzzles give you 40: find the intrusion in a log, the firewall rule that let traffic in, or the tells in a phishing email.</p>
-        <div class="chips"><span class="tag tag-em">VERDICT</span><span class="tag tag-em">LOG</span><span class="tag tag-em">FIREWALL RULE</span><span class="tag tag-em">PHISHING EMAIL</span></div>
-      </div>
-      <div class="step">
-        <div class="n">03</div>
-        <h3>Debrief and rank up</h3>
-        <p>See why each call was right or wrong, open the lesson behind the one that got through, and earn XP to climb from Intern to CISO.</p>
-        <div class="chips"><span class="tag tag-em">+ XP</span><span class="tag tag-coral">BREACH 100 = SHIFT LOST</span></div>
+      <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Playable case previews">
+        <div class="art">
+          <img class="object active" src="assets/disk.webp" width="1024" height="1024" alt="An open hard drive with a lime actuator arm" fetchpriority="high">
+          <img class="object" src="assets/wire.webp" width="1024" height="1024" alt="An envelope with a payment card and warning sign" fetchpriority="low" aria-hidden="true">
+          <img class="object" src="assets/key.webp" width="1024" height="1024" alt="A silver key with a black and lime fob" fetchpriority="low" aria-hidden="true">
+          <video class="motion" data-src="assets/disk.mp4" width="960" height="960" muted playsinline loop preload="none" aria-hidden="true"></video>
+          <button data-play class="hit" aria-label="Play The Last Good Backup preview"></button>
+          <button class="transport" aria-label="Pause animation" hidden></button>
+        </div>
+        <div class="picker">
+          <button class="circle prev" aria-label="Previous case"><svg aria-hidden="true" class="i back"><use href="#i-back"/></svg></button>
+          <button class="case-caption" data-play aria-live="polite" aria-atomic="true">
+            <span class="counter">Case 01 <b>/ 03</b></span>
+            <strong>The Last Good Backup</strong>
+          </button>
+          <button class="circle next" aria-label="Next case"><svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></button>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))">
-      <div class="card" style="background:var(--cream);border-color:var(--cream)">
-        <div class="mono" style="color:var(--on-cream-muted)">Daily drill</div>
-        <h3 style="color:var(--on-cream)">One scenario a day, built from the day's real threat</h3>
-        <p style="color:var(--on-cream-muted)">An incident-response drill from the newest actively exploited vulnerability in CISA's catalog. Five timed decisions, locked answers, and a spoiler-free result to share.</p>
-        <div class="chips"><span class="tag" style="background:#E2DED5;color:var(--on-cream)">ASSESS</span><span class="tag" style="background:#E2DED5;color:var(--on-cream)">PRIORITIZE</span><span class="tag" style="background:#E2DED5;color:var(--on-cream)">REMEDIATE</span><span class="tag" style="background:#E2DED5;color:var(--on-cream)">HUNT</span><span class="tag" style="background:#E2DED5;color:var(--on-cream)">CLOSE OUT</span></div>
+  </section>
+  <dl class="wrap counts" aria-label="Training in version 2.0.2">
+    <div><dt>Cases in 2.0.2</dt><dd>16</dd></div>
+    <div><dt>Learning paths</dt><dd>10</dd></div>
+    <div><dt>Lessons</dt><dd>53</dd></div>
+    <div><dt>Practice questions</dt><dd>2,550</dd></div>
+  </dl>
+  <section class="wrap tour section" id="tour">
+    <div class="tour-copy">
+      <div class="eyebrow">App tour <span class="slash">/</span> v2.0.2 preview</div>
+      <h2>Inside ThreatDrill.</h2>
+      <div class="tabs" role="tablist" aria-label="Explore app screens">
+        <button role="tab" id="tab-0" aria-controls="view-0" aria-selected="true" tabindex="0">Desk</button>
+        <button role="tab" id="tab-1" aria-controls="view-1" aria-selected="false" tabindex="-1">Academy</button>
+        <button role="tab" id="tab-2" aria-controls="view-2" aria-selected="false" tabindex="-1">Intel</button>
+        <button role="tab" id="tab-3" aria-controls="view-3" aria-selected="false" tabindex="-1">Progress</button>
       </div>
-      <div class="card">
-        <div class="mono" style="color:var(--em-light);display:flex;align-items:center;gap:8px"><span style="width:6px;height:6px;border-radius:50%;background:var(--em)"></span>Live intel</div>
-        <h3>Real threat intelligence, not stale examples</h3>
-        <p>Live CISA Known Exploited Vulnerabilities with real CVSS severity from NVD, plus security headlines from trusted outlets, served through our backend and updated all day.</p>
+      <div class="view" role="tabpanel" id="view-0" aria-labelledby="tab-0" tabindex="0"><h3>Investigate a case</h3><p>Choose a case, inspect the evidence, and decide what to tell the next shift. Revisit it the next day to see what you remember.</p></div>
+      <div class="view" role="tabpanel" id="view-1" aria-labelledby="tab-1" tabindex="0" hidden><h3>Build a study plan</h3><p>Start with a lesson, test yourself with a knowledge check, then review what you’ve learned with flashcards and quizzes.</p></div>
+      <div class="view" role="tabpanel" id="view-2" aria-labelledby="tab-2" tabindex="0" hidden><h3>Take the daily drill</h3><p>Make five decisions with 60 seconds for each. Catch up on security headlines and explore CISA’s catalog of known exploited vulnerabilities.</p></div>
+      <div class="view" role="tabpanel" id="view-3" aria-labelledby="tab-3" tabindex="0" hidden><h3>See how you’re improving</h3><p>Set a daily goal, check your streak, and compare recent shifts. Earn XP as you work your way from Intern to CISO.</p></div>
+      <a class="textlink" href="#shift">Explore practice shifts <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="device-stage">
+      <div class="screen s01" ><img src="assets/screen-01.webp" loading="lazy" alt="ThreatDrill Desk with a case in progress and guided or ranked practice"></div>
+      <div class="screen s05" hidden><img src="assets/screen-05.webp" loading="lazy" alt="Academy lesson on asset security and a completed path"></div>
+      <div class="screen s03" hidden><img src="assets/screen-03.webp" loading="lazy" alt="Intel daily challenge about a QR code in an inbox"></div>
+      <div class="screen s08" hidden><img src="assets/screen-08.webp" loading="lazy" alt="Progress showing a training streak, lessons, and rank"></div>
+    </div>
+  </section>
+  <section class="band" id="shift">
+    <div class="wrap section shift-layout">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> On Shift <span class="slash">/</span> Available now</div>
+        <div class="spot"><h2>Six alerts.<br><em>One shift.</em></h2><img src="assets/radar.webp" width="444" height="444" alt="" loading="lazy"></div>
+        <p>Dismiss, escalate, or contain each alert before time runs out. Your debrief explains every call and points you to the lesson behind it.</p>
+        <a class="textlink" href="https://apps.apple.com/us/app/threatdrill/id6795619164">Start a shift on iPhone <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="card">
-        <div class="mono" style="color:var(--em-light)">Academy</div>
-        <h3>Ten paths, 53 full-depth lessons</h3>
-        <p>From fundamentals, networking, cloud and AppSec to governance and industrial/OT, two advanced leadership and audit tracks, and the new AI &amp; LLM Security path.</p>
-      </div>
-      <div class="card">
-        <div class="mono" style="color:var(--em-light)">Practice</div>
-        <h3>2,550 exam-grade questions</h3>
-        <p>Every lesson has a deep question bank and every path ends in a final assessment. Fresh draws and shuffled options on every attempt.</p>
-      </div>
-      <div class="card">
-        <div class="mono" style="color:var(--em-light)">Badges</div>
-        <h3>Badges you can add to LinkedIn</h3>
-        <p>Finish a path and pass its final to earn a badge and certificate, with a one-tap "Add to LinkedIn profile." Honest wording, always: course completion, not certification.</p>
-      </div>
-      <div class="card">
-        <div class="mono" style="color:var(--em-light)">Free</div>
-        <h3>Shifts and the daily drill are free</h3>
-        <p>Free tier: On Shift, the Daily Threat Drill, live threat intel, streaks, and the first lesson of every path. Premium unlocks everything else.</p>
+      <div id="academy">
+        <div class="eyebrow">Academy</div>
+        <div class="spot"><h2>Pick your<br><em>path.</em></h2><img src="assets/books.webp" width="444" height="444" alt="" loading="lazy"></div>
+        <p>Start with a free lesson in each path. Study at your pace or use practice questions to prepare for Security+, CISSP, and CISA exams.</p>
+        <details class="paths">
+          <summary>Browse all 10 learning paths</summary>
+          <ol><li>Security Fundamentals</li><li>SOC Analyst Foundations</li><li>Network &amp; Infrastructure Security</li><li>Cloud Security Foundations</li><li>Web &amp; Application Security</li><li>Security Governance &amp; Risk</li><li>Industrial / OT Security</li><li>AI &amp; LLM Security</li><li>Security Leadership &amp; Architecture</li><li>IS Audit &amp; Assurance</li></ol>
+        </details>
       </div>
     </div>
-  </div>
-</section>
-
-<section id="academy" style="padding-top:0">
-  <div class="wrap" style="display:flex;flex-direction:column;gap:40px">
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <h2 class="head" style="font-size:clamp(44px,6vw,72px)">The learning paths</h2>
-      <p style="margin:0;font-size:17px" class="muted">Structured, sequential, and honestly labeled.</p>
+  </section>
+  <section class="wrap section prices" id="pricing">
+    <div class="eyebrow">Pricing</div>
+    <h2>Start for free.</h2>
+    <p>Try a shift today. Go Premium when you’re ready for more.</p>
+    <div class="plans">
+      <article class="plan">
+        <h3>Free</h3>
+        <div class="price">$0 <small>No subscription</small></div>
+        <ul><li>Ranked shifts and debriefs</li><li>Daily drill and live threat intel</li><li>First lesson of each learning path</li><li>Streaks and progress tracking</li></ul>
+        <p class="preview-info">Coming in 2.0.2 <span>Three full cases and the nine-role story Inside the Incident.</span></p>
+        <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="btn outline">Get the free app <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="plan premium">
+        <h3>Premium</h3>
+        <div class="price">$9.99 <small>per month or $79.99 per year</small></div>
+        <ul><li>Everything in Free</li><li>All 53 lessons and final assessments</li><li>Personalized flashcards and quizzes</li><li>Drill replays and completion certificates</li></ul>
+        <p class="preview-info">Coming in 2.0.2 <span>All 16 cases, plus timed practice exams and quick question sets.</span></p>
+        <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="btn lime">View on the App Store <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
+      </article>
     </div>
-    <div class="paths">
-      <div class="path"><div class="n">01</div><div class="t">Security Fundamentals</div><span class="tag tag-em">SECURITY+</span></div>
-      <div class="path"><div class="n">02</div><div class="t">SOC Analyst</div><span class="tag tag-em">SECURITY+</span></div>
-      <div class="path"><div class="n">03</div><div class="t">Network &amp; Infrastructure</div><span class="tag tag-em">SECURITY+</span></div>
-      <div class="path"><div class="n">04</div><div class="t">Cloud Security</div><span class="tag tag-em">SECURITY+</span></div>
-      <div class="path"><div class="n">05</div><div class="t">Web &amp; AppSec</div><span class="tag tag-em">SECURITY+</span></div>
-      <div class="path"><div class="n">06</div><div class="t">Governance &amp; Risk</div><span class="tag tag-em">SECURITY+</span></div>
-      <div class="path"><div class="n">07</div><div class="t">Industrial / OT</div><span class="tag tag-em">SECURITY+</span></div>
-      <div class="path"><div class="n">08</div><div class="t">Security Leadership &amp; Architecture</div><span class="tag tag-solid">CISSP-ALIGNED</span></div>
-      <div class="path"><div class="n">09</div><div class="t">IS Audit &amp; Assurance</div><span class="tag tag-solid">CISA-ALIGNED</span></div>
-      <div class="path new"><div class="n">10</div><div class="t">AI &amp; LLM Security</div><span class="tag tag-coral">NEW</span></div>
+    <p class="fine">US prices. Local prices vary. Premium renews automatically until canceled through Apple. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+  </section>
+  <section class="wrap section faq" id="faq">
+    <div><div class="eyebrow">FAQ</div><h2>Questions?</h2><a href="mailto:support@threatdrill.app" class="textlink">Ask support <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a></div>
+    <div><details><summary>Can I try a case without downloading the app?</summary><p>Yes. Choose a case at the top of this page and press “Play a case.” Each preview has three decisions with instant feedback. Your answers stay in this tab and won’t affect your in-app progress.</p></details>
+      <details><summary>What’s available on the App Store today?</summary><p>You can already play On Shift, try the daily drill, follow threat news, and start any of the ten learning paths. The case library and redesigned screens on this page preview version 2.0.2.</p></details>
+      <details><summary>Do I need cybersecurity experience?</summary><p>No. Start with Security Fundamentals or try a case above. Each decision includes an explanation, even when you get it right.</p></details>
+      <details><summary>Are these real incidents?</summary><p>Cases and shifts are fictional exercises. You work with simulated messages and records. The Intel feed covers real headlines and vulnerabilities from sources including CISA.</p></details>
+      <details><summary>Will I earn a certification?</summary><p>ThreatDrill badges and certificates record completion of in-app training. They don’t grant a professional certification. Our study materials are independent of CompTIA, ISC2, and ISACA.</p></details>
+      <details><summary>How do I manage my subscription?</summary><p>On your iPhone, open Settings, tap your name, then choose Subscriptions and ThreatDrill. You can also <a href="https://apps.apple.com/account/subscriptions">manage your subscription with Apple</a>. Deleting the app or your ThreatDrill account won’t cancel the subscription.</p></details>
+      <details><summary>Where can I get help?</summary><p>Email <a href="mailto:support@threatdrill.app">support@threatdrill.app</a>. Include the app version and what happened. Please leave out passwords and sign-in codes.</p></details></div>
+  </section>
+  <section class="bottom">
+    <div class="wrap">
+      <img src="assets/icon.png" width="72" height="72" loading="lazy" alt="">
+      <h2>Ready for your first shift?</h2>
+      <a class="btn download" href="https://apps.apple.com/us/app/threatdrill/id6795619164"><svg aria-hidden="true" class="i apple"><use href="#i-apple"/></svg><span>Download on the<strong>App Store</strong></span></a>
     </div>
-    <div class="stats">
-      <div><b>10</b><span>learning paths</span></div>
-      <div><b>53</b><span>full-depth lessons</span></div>
-      <div><b>2,550</b><span>exam-grade questions</span></div>
-      <div><b style="color:var(--em)">6</b><span>alerts every shift</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap" style="padding-bottom:clamp(64px,9vw,112px)">
-  <div style="border-radius:28px;background:var(--cream);color:var(--on-cream);padding:clamp(40px,6vw,72px) 28px;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center">
-    <div class="brand" style="color:var(--on-cream);font-size:22px">threat<span style="color:#0A6650">drill</span></div>
-    <h2 class="head" style="font-size:clamp(48px,7vw,88px)">Your shift starts now.</h2>
-    <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="pill" style="background:var(--on-cream);color:var(--cream);height:56px">Download on the App Store</a>
-    <div style="font-size:13.5px;color:var(--on-cream-muted)">Free on iPhone. Shifts and the daily drill never cost anything; Premium unlocks every lesson.</div>
-  </div>
-</div>
-
-<footer style="border-top:1px solid var(--line)">
-  <div class="wrap" style="padding-top:40px;padding-bottom:48px;display:flex;flex-direction:column;gap:20px">
-    <p style="margin:0;font-size:12.5px;line-height:1.7;color:var(--faint);max-width:880px">ThreatDrill badges and certificates recognize completion of in-app training only — they are not professional certifications and imply no accreditation. Learning paths reference CompTIA Security+ (SY0-701), ISC2 CISSP, and ISACA CISA exam outlines as independent study aids; ThreatDrill is not affiliated with or endorsed by CompTIA, ISC2, or ISACA. Shift alerts are fictional training scenarios. Live threat data is drawn from the CISA Known Exploited Vulnerabilities catalog and the National Vulnerability Database (public data); ThreatDrill is not affiliated with CISA or NIST.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:13px;color:var(--muted)">
-      <span class="brand" style="font-size:14px">threat<span>drill</span></span>
-      <span>© 2026 ThreatDrill</span>
-      <div style="flex:1"></div>
-      <a href="privacy.html" style="color:var(--muted)">Privacy Policy</a>
-      <a href="mailto:support@threatdrill.app" style="color:var(--muted)">Support</a>
-    </div>
-  </div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="footlinks"><a href="./" class="brand"><img src="assets/icon.png" width="44" height="44" alt="">ThreatDrill</a><a href="privacy.html">Privacy</a><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a><a href="verify.html">Verify a certificate</a><a href="mailto:support@threatdrill.app">Support</a></div>
+  <p class="fine">© 2026 ThreatDrill. Cases are fictional training exercises. Badges and certificates recognize in-app completion only. ThreatDrill is an independent study aid with no affiliation with or endorsement by CompTIA, ISC2, or ISACA.</p>
 </footer>
-
+<dialog id="exercise" aria-labelledby="case-name">
+  <div class="dialog-head">
+    <img id="case-thumb" width="54" height="54" alt="">
+    <div><div class="eyebrow">Case preview</div><h2 id="case-name"></h2></div>
+    <button class="circle close" aria-label="Close preview"><svg aria-hidden="true" class="i close"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="session"></div>
+</dialog>
 </body>
 </html>
