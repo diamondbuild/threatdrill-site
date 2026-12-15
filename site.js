@@ -50,7 +50,7 @@
   }
   function updateMotion() {
     const allowed = current === 0 && !reduceMotion.matches && !navigator.connection?.saveData && !video.error;
-    transport.hidden = !allowed || !video.classList.contains("visible");
+    transport.hidden = !allowed || (!paused && !video.classList.contains("visible"));
     if (!allowed || !visible || paused || document.hidden || modal.open) {
       video.pause();
       if (!allowed) {
@@ -156,7 +156,7 @@
   function startCase() {
     question = score = 0;
     $("#case-name").textContent = previews[current].title;
-    $("#case-thumb").src = "assets/" + previews[current].art + ".webp";
+    $("#case-thumb").src = posters[current].src;
     if (!modal.open) modal.showModal();
     updateMotion();
     showStep();
