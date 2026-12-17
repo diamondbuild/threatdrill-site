@@ -212,8 +212,8 @@
       '<div class="big">' + score + ' / ' + previews[current].steps.length + '</div><h3>' +
       (score === previews[current].steps.length ? "You got every call right." : "Here’s what to remember.") +
       '</h3><p>' + previews[current].takeaway + '</p><a class="btn lime" href="' + $(".install").href +
-      '">Play On Shift on iPhone ' + icon("arrow") + '</a>' +
-      '<p class="fine">Cases are coming in 2.0.2. On Shift is available now.</p>' +
+      '">Get ThreatDrill for iPhone ' + icon("arrow") + '</a>' +
+      '<p class="fine">Play three full cases free on iPhone. Premium unlocks all 16.</p>' +
       '<button class="textlink another">Try ' + previews[next].title + icon("arrow") + '</button></div>';
     $(".another").onclick = () => { selectCase(next); startCase(); };
     focusStart(".result");
