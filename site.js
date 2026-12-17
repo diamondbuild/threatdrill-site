@@ -133,7 +133,6 @@
       tab.tabIndex = i === index ? 0 : -1;
       document.getElementById(tab.getAttribute("aria-controls")).hidden = i !== index;
       screens[i].hidden = i !== index;
-      if (i === index) screens[i].querySelector("img").loading = "eager";
     });
   }
   tabs.forEach((tab, i) => {
