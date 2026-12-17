@@ -62,7 +62,12 @@ nav{display:flex;align-items:center;gap:clamp(20px,2.65vw,48px);font-size:15px;l
 .intro>*{pointer-events:auto}
 .intro .eyebrow{margin-bottom:24px}
 h1{font-size:clamp(48px,6.04vw,90px);line-height:1.035;letter-spacing:-.05em;margin-left:-.042em}
-.lede{margin:26px 0 33px;font-size:clamp(17px,1.4vw,21px);line-height:1.6;max-width:min(92%,26em);font-weight:500;text-wrap:pretty}
+.case-switch{display:inline-flex;gap:3px;max-width:100%;background:var(--paper);border:1px solid var(--border);padding:4px;border-radius:999px;margin-top:28px}
+.case-switch button{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 17px;border-radius:999px;color:var(--dim);min-height:44px;font-size:14px;font-weight:650;letter-spacing:-.02em}
+.case-switch button:hover{color:var(--ink)}
+.case-switch [aria-pressed=true]{background:#303c18;color:var(--lime)}
+.case-switch .done:after{content:"";width:9px;height:5px;border:solid var(--lime);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.lede{margin:20px 0 28px;font-size:clamp(17px,1.4vw,21px);line-height:1.6;max-width:min(92%,26em);font-weight:500;text-wrap:pretty}
 .actions{display:flex;align-items:center;gap:16px}
 .actions .btn{height:62px}
 .try{font-size:18px;padding-inline:29px 34px}
@@ -193,13 +198,15 @@ dialog::backdrop{background:#030405dc;backdrop-filter:blur(9px)}
 .feedback strong{color:#8be8bb}
 .feedback .miss{color:#efbc8a}
 .feedback p{margin-top:6px}
-.session .btn{width:100%;margin-top:20px;min-height:52px}
+.session .btn{width:100%;margin-top:20px;min-height:52px;white-space:normal;padding-inline:14px}
 .result{text-align:center;padding-top:15px}
 .result .eyebrow{justify-content:center}
 .result .big{font-size:46px;font-weight:800;letter-spacing:-.05em;color:var(--lime);line-height:1.3;margin-top:12px}
 .result h3{margin-top:6px}
 .result .fine{font-size:13px;color:var(--soft)}
 .result .textlink{font-size:15px}
+.result .replay{display:block;min-height:44px;margin:10px auto 0;font-size:14px;color:var(--dim);text-decoration:underline;text-underline-offset:4px}
+.result .replay:hover{color:var(--ink)}
 .result .btn{margin-top:26px}
 /* Small screens */
 @media(max-width:1100px){
@@ -216,6 +223,8 @@ dialog::backdrop{background:#030405dc;backdrop-filter:blur(9px)}
   .tabs button{font-size:14px}
 }
 @media(max-width:900px){
+  .case-switch{margin-top:22px}
+  .case-switch button{padding-inline:13px}
   nav{gap:17px;font-size:14px}
   .brand{font-size:22px}
   .brand img{width:35px;height:35px}
@@ -288,6 +297,8 @@ dialog::backdrop{background:#030405dc;backdrop-filter:blur(9px)}
   .bottom h2{max-width:375px;margin:0 auto 26px;text-wrap:balance}
 }
 @media(max-width:500px){
+  .case-switch{width:100%;max-width:360px;gap:0}
+  .case-switch button{flex:1;gap:4px;padding-inline:2px;font-size:13px}
   .dialog-head{padding:14px 16px;gap:10px}
   .dialog-head img{width:44px;height:44px}
   .dialog-head h2{font-size:18px}
@@ -301,6 +312,7 @@ dialog::backdrop{background:#030405dc;backdrop-filter:blur(9px)}
   .transport{bottom:3%;right:0}
 }
 @media(max-width:385px){
+  .case-switch button{font-size:12px}
   .bar,.actions{gap:7px}
   .brand{font-size:19px}
   .brand img{width:30px;height:30px}
@@ -317,6 +329,15 @@ dialog::backdrop{background:#030405dc;backdrop-filter:blur(9px)}
   .price{font-size:40px}
   .btn{font-size:14px;padding-inline:16px}
   .tabs button{font-size:12px}
+}
+@media(max-width:360px){
+  .bar{gap:5px}
+  .bar .install{font-size:12px;padding:8px 11px}
+  .install .i{display:none}
+  .actions .try{padding-inline:10px 12px}
+  .actions .download{padding-inline:6px 9px}
+  .picker .circle{width:42px;height:42px}
+  .case-caption{min-width:0;flex:1}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

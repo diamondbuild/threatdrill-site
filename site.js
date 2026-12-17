@@ -92,17 +92,40 @@
   reduceMotion.addEventListener("change", updateMotion);
   document.addEventListener("visibilitychange", updateMotion);
 
-  function selectCase(index) {
-    current = (index + previews.length) % previews.length;
+  // The selection can be linked directly. Results last only until the page reloads.
+  const completed = new Set();
+  const switcher = $(".case-switch");
+  const caseButtons = webCases.map((item, index) => {
+    const button = document.createElement("button");
+    button.textContent = item.label;
+    button.setAttribute("aria-label", item.label + " · " + item.title);
+    button.onclick = () => selectCase(index);
+    switcher.appendChild(button);
+    return button;
+  });
+  switcher.hidden = false;
+  function selectCase(index, syncLink = true) {
+    current = (index + webCases.length) % webCases.length;
     posters.forEach((poster, i) => {
       poster.classList.toggle("active", current === i);
       poster.setAttribute("aria-hidden", String(i !== current));
     });
-    $(".counter").innerHTML = "Case " + number(current + 1) + " <b>/ " + number(previews.length) + "</b>";
-    $(".case-caption strong").textContent = previews[current].title;
-    $(".hit").setAttribute("aria-label", "Play " + previews[current].title + " preview");
+    const item = webCases[current];
+    caseButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === current)));
+    if (syncLink) {
+      const link = new URL(location.href);
+      link.searchParams.set("case", item.slug);
+      history.replaceState(history.state, "", link);
+    }
+    $(".lede").textContent = item.hook;
+    $(".counter").innerHTML = "Case " + number(current + 1) + " <b>/ " + number(webCases.length) + "</b>";
+    $(".case-caption strong").textContent = item.title;
+    $(".hit").setAttribute("aria-label", "Play " + item.title);
+    $(".try").setAttribute("aria-label", "Play this case · " + item.title);
     updateMotion();
   }
+  const linkedCase = new URL(location.href).searchParams.get("case");
+  selectCase(Math.max(0, webCases.findIndex(item => item.slug === linkedCase)), false);
   $(".prev").onclick = () => selectCase(current - 1);
   $(".next").onclick = () => selectCase(current + 1);
   $(".showcase").onkeydown = event => {
@@ -154,14 +177,14 @@
   }
   function startCase() {
     question = score = 0;
-    $("#case-name").textContent = previews[current].title;
+    $("#case-name").textContent = webCases[current].title;
     $("#case-thumb").src = posters[current].src;
     if (!modal.open) modal.showModal();
     updateMotion();
     showStep();
   }
   function showStep() {
-    const steps = previews[current].steps;
+    const steps = webCases[current].steps;
     const step = steps[question];
     const bars = steps.map((_, i) => '<span class="' + (i <= question ? "filled" : "") + '"></span>').join("");
     const evidence = (step.evidence || []).map(([title, detail]) =>
@@ -177,6 +200,7 @@
     const choices = all(".option");
     choices.forEach((button, i) => {
       button.onclick = () => {
+        if (button.disabled) return;
         const ok = i === step.best;
         if (ok) score++;
         choices.forEach(choice => { choice.disabled = true; });
@@ -192,7 +216,7 @@
         feedback.tabIndex = -1;
         feedback.innerHTML = (ok ? "<strong>Good call.</strong>" :
           '<strong class="miss">Best answer · ' + step.options[step.best][0] + '</strong>') +
-          '<p>' + step.feedback + '</p><button class="btn lime advance">' +
+          '<p>' + step.options[i][2] + '</p><button class="btn lime advance">' +
           (last ? "See your debrief" : "Next decision") + icon("arrow") + '</button>';
         session.appendChild(feedback);
         $(".advance").onclick = () => {
@@ -207,15 +231,23 @@
     focusStart("#decision");
   }
   function finishCase() {
-    const next = (current + 1) % previews.length;
-    session.innerHTML = '<div class="result" tabindex="-1"><div class="eyebrow">Preview complete</div>' +
-      '<div class="big">' + score + ' / ' + previews[current].steps.length + '</div><h3>' +
-      (score === previews[current].steps.length ? "You got every call right." : "Here’s what to remember.") +
-      '</h3><p>' + previews[current].takeaway + '</p><a class="btn lime" href="' + $(".install").href +
+    completed.add(current);
+    const button = caseButtons[current];
+    button.classList.add("done");
+    button.setAttribute("aria-label", webCases[current].label + " · " + webCases[current].title + " · complete");
+    const next = webCases.map((_, i) => (current + 1 + i) % webCases.length).find(i => !completed.has(i));
+    const progress = completed.size === webCases.length ? "All web cases complete" :
+      completed.size + " of " + webCases.length + " web cases complete";
+    session.innerHTML = '<div class="result" tabindex="-1"><div class="eyebrow">' + progress + '</div>' +
+      '<div class="big">' + score + ' / ' + webCases[current].steps.length + '</div><h3>' +
+      (score === webCases[current].steps.length ? "You got every call right." : "Here’s what to remember.") +
+      '</h3><p>' + webCases[current].takeaway + '</p><a class="btn lime" href="' + $(".install").href +
       '">Get ThreatDrill for iPhone ' + icon("arrow") + '</a>' +
-      '<p class="fine">Play three full cases free on iPhone. Premium unlocks all 16.</p>' +
-      '<button class="textlink another">Try ' + previews[next].title + icon("arrow") + '</button></div>';
-    $(".another").onclick = () => { selectCase(next); startCase(); };
+      '<p class="fine">16 different cases on iPhone. Play three free or unlock all 16 with Premium.</p>' +
+      (next === undefined ? "" : '<button class="textlink another">Try ' + webCases[next].title + icon("arrow") + '</button>') +
+      '<button class="replay">Replay this case</button></div>';
+    if (next !== undefined) $(".another").onclick = () => { selectCase(next); startCase(); };
+    $(".replay").onclick = startCase;
     focusStart(".result");
   }
   all("[data-play]").forEach(button => {

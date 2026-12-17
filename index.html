@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>ThreatDrill — Learn cybersecurity by solving cases</title>
-  <meta name="description" content="Play a cybersecurity case in your browser. Investigate a suspicious email, check access logs, or recover a ferry’s booking data. Keep learning with ThreatDrill on iPhone.">
+  <meta name="description" content="Play three free cybersecurity investigations exclusive to this website. Protect a nest, stop runaway email replies and check who can track a car. No sign-up required.">
   <link rel="canonical" href="https://threatdrill.app/">
   <meta name="apple-itunes-app" content="app-id=6795619164">
   <meta name="theme-color" content="#090a0b">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ThreatDrill">
   <meta property="og:title" content="ThreatDrill — Cybersecurity you can play.">
-  <meta property="og:description" content="Which backup would you trust? Try a three-decision case in your browser, then take the next shift on iPhone.">
+  <meta property="og:description" content="Make three decisions and see what the evidence tells you. Play free in your browser, then explore 16 different investigations on iPhone.">
   <meta property="og:url" content="https://threatdrill.app/">
   <meta property="og:image" content="https://threatdrill.app/assets/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,9 +21,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/jakarta.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=2.0.2-r3">
-  <script src="cases.js" defer></script>
-  <script src="site.js?v=release-4" defer></script>
+  <link rel="stylesheet" href="styles.css?v=web-1">
+  <script src="cases.js?v=web-1" defer></script>
+  <script src="site.js?v=web-1" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -50,30 +50,31 @@
   <section class="hero" id="cases" aria-labelledby="hero-title">
     <div class="wrap hero-layout">
       <div class="intro">
-        <div class="eyebrow"><span class="pulse"></span> Play online <span class="slash">/</span> Free</div>
+        <div class="eyebrow"><span class="pulse"></span> Web exclusive <span class="slash">/</span> 3 free cases</div>
         <h1 id="hero-title">Cybersecurity<br><em>you can play.</em></h1>
-        <p class="lede">Spot a phishing email, trace a late-night entry, or save a ferry’s booking system. Make the call and learn from every decision.</p>
+        <div class="case-switch" role="group" aria-label="Choose a web case" hidden></div>
+        <p class="lede">A wildlife team hands you a drive of eagle photos. One picture could lead strangers straight to the nest. Can you spot the giveaway?</p>
         <div class="actions">
-          <button class="btn lime try" data-play><svg aria-hidden="true" class="i play"><use href="#i-play"/></svg>Play a case</button>
+          <button class="btn lime try" data-play><svg aria-hidden="true" class="i play"><use href="#i-play"/></svg>Play this case</button>
           <a class="btn download" href="https://apps.apple.com/us/app/threatdrill/id6795619164"><svg aria-hidden="true" class="i apple"><use href="#i-apple"/></svg><span>Download on the<strong>App Store</strong></span></a>
         </div>
-        <div class="fine intro-note">Free to play here. No sign-up needed.</div>
-        <noscript>Enable JavaScript to play the case previews here.</noscript>
+        <div class="fine intro-note">3 decisions · Instant feedback · No sign-up</div>
+        <noscript>Enable JavaScript to play these web cases.</noscript>
       </div>
-      <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Playable case previews">
+      <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Website investigations">
         <div class="art">
           <img class="object active" src="assets/disk.webp?v=4" width="1024" height="1024" alt="An open hard drive with a lime actuator arm" fetchpriority="high">
           <img class="object" src="assets/wire.webp" width="1024" height="1024" alt="An envelope with a payment card and warning sign" fetchpriority="low" aria-hidden="true">
           <img class="object" src="assets/key.webp" width="1024" height="1024" alt="A silver key with a black and lime fob" fetchpriority="low" aria-hidden="true">
           <video class="motion" data-src="assets/disk.mp4?v=4" width="960" height="960" muted playsinline loop preload="none" aria-hidden="true"></video>
-          <button data-play class="hit" aria-label="Play The Last Good Backup preview"></button>
+          <button data-play class="hit" aria-label="Play Off the Map"></button>
           <button class="transport" aria-label="Pause animation" hidden></button>
         </div>
         <div class="picker">
           <button class="circle prev" aria-label="Previous case"><svg aria-hidden="true" class="i back"><use href="#i-back"/></svg></button>
           <button class="case-caption" data-play aria-live="polite" aria-atomic="true">
             <span class="counter">Case 01 <b>/ 03</b></span>
-            <strong>The Last Good Backup</strong>
+            <strong>Off the Map</strong>
           </button>
           <button class="circle next" aria-label="Next case"><svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></button>
         </div>
@@ -152,7 +153,7 @@
   </section>
   <section class="wrap section faq" id="faq">
     <div><div class="eyebrow">FAQ</div><h2>Questions?</h2><a href="mailto:support@threatdrill.app" class="textlink">Ask support <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a></div>
-    <div><details><summary>Can I try a case without downloading the app?</summary><p>Yes. Choose a case at the top of this page and press “Play a case.” Each preview has three decisions with instant feedback. Your answers stay in this tab and won’t affect your in-app progress.</p></details>
+    <div><details><summary>Are the website cases in the app?</summary><p>These three free investigations are exclusive to this website. Choose a case above and make three decisions with instant feedback. Your score resets when you reload the page. The iPhone app has its own library of 16 investigations and tracks progress separately.</p></details>
       <details><summary>What’s included in the iPhone app?</summary><p>Play three full investigations free, take on nine roles in Inside the Incident and work a practice shift. You can also try the daily drill and start each of the ten learning paths. Premium unlocks all 16 investigations and all 53 lessons.</p></details>
       <details><summary>Do I need cybersecurity experience?</summary><p>No. Start with Security Fundamentals or try a case above. Each decision includes an explanation, even when you get it right.</p></details>
       <details><summary>Are these real incidents?</summary><p>Cases and shifts are fictional exercises. You work with simulated messages and records. The Intel feed covers real headlines and vulnerabilities from sources including CISA.</p></details>
@@ -175,8 +176,8 @@
 <dialog id="exercise" aria-labelledby="case-name">
   <div class="dialog-head">
     <img id="case-thumb" width="54" height="54" alt="">
-    <div><div class="eyebrow">Case preview</div><h2 id="case-name"></h2></div>
-    <button class="circle close" aria-label="Close preview"><svg aria-hidden="true" class="i close"><use href="#i-close"/></svg></button>
+    <div><div class="eyebrow">Web exclusive</div><h2 id="case-name"></h2></div>
+    <button class="circle close" aria-label="Close case"><svg aria-hidden="true" class="i close"><use href="#i-close"/></svg></button>
   </div>
   <div class="session"></div>
 </dialog>
