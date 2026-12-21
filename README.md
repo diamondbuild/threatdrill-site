@@ -23,7 +23,9 @@ Use the public summaries and website questions in `academy.js`. Keep the in-app
 question bank private. Run `node _checks/academy.cjs` and `node _checks/cases.cjs`
 before deployment. Keep the asset version strings in sync.
 
-Each episode has a transcript, source and related lesson. Release timestamps
+Link directly to the series introduction with `/?video=welcome#watch`.
+The introduction has a transcript. Each lesson video also has a source
+and an associated practice question. Release timestamps
 are UTC. The date gate controls the playlist in the visitor’s browser. It does
 not restrict access to public media URLs. Check the media delivery URLs when
 preparing a new season and keep the original renders backed up.

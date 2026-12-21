@@ -570,10 +570,10 @@ const courseGuide = {
   ],
   "episodes": [
     {
-      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NU880Up7PFcqjhmPUR1tRNjSIY/297996d2-ee9d-4760-9798-c477b519feaa.mp4",
-      "title": "Season 1 trailer",
-      "time": 53,
-      "words": "Two packets reach your laptop. Why does only one get through? Your meter has a payment sticker. One corner is peeling off. You bought a surprise gift in an Incognito window. You downloaded the receipt, then closed every private window. Is the surprise safe? A caller pretends to be your bank and asks for your login code. Which term fits best? Smishing or vishing? A caller says someone is draining Nell’s savings. A new employer sends you a check before your first day. Tickets go on sale. Suddenly the whole site stops answering. Is that proof of an attack? No.",
+      "url": "https://d2ol7oe51mr4n9.cloudfront.net/user_3NU880Up7PFcqjhmPUR1tRNjSIY/420cbdde-1e8c-4126-a23d-03f82c4a22b4.mp4",
+      "title": "Welcome to ThreatDrill Shorts",
+      "time": 26,
+      "words": "Welcome to ThreatDrill Shorts. In less than a minute, each episode answers one everyday cybersecurity question. You’ll learn how to spot a scam, protect your accounts, and see what a firewall actually blocks. After each video, try the question below it. Make your call, then see which clues mattered and why. Pick a topic and jump in.",
       "release": null,
       "lesson": null,
       "source": null

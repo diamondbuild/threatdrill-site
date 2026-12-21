@@ -129,9 +129,11 @@
       row.lastChild.textContent = row.disabled ? "Dec " + episode.release.slice(8,10) : stamp(episode.time);
       row.setAttribute("aria-pressed", String(i === chosen));
     });
-    $("guide").textContent = clips.some(row=>row.disabled) ?
-      "A new short lesson each day, December 21–27 at 11:30 a.m. Eastern. Start with the trailer." :
-      "Seven quick lessons on scams, privacy and network security. Watch with captions or read the transcript.";
+    const upcoming = clips.some(row => row.disabled);
+    const intro = "See what you’ll learn and how to play along in 26 seconds.";
+    $("guide").textContent = chosen === 0 ?
+      intro + (upcoming ? " New lessons arrive December 21–27 at 11:30 a.m. Eastern." : " Then pick a lesson below.") :
+      "Watch the Short, then try the practice question to see what you’d do.";
   }
   function openFilm(i) {
     chosen = i;
@@ -154,6 +156,7 @@
       player.pause();
       showQuestion(item.lesson || paths[0].id, followUps.find(q => q.episode === i));
     };
+    $("words").querySelector("summary").textContent = item.source ? "Transcript & source" : "Transcript";
     $("source").hidden = !item.source;
     if (item.source) $("source").href = item.source;
     refresh();
@@ -176,7 +179,9 @@
   const query = new URLSearchParams(location.search);
   const number = /^ep0([1-7])$/.exec(query.get("utm_content"));
   const referred = query.get("utm_campaign") === "week1" && number ? Number(number[1]) : 0;
-  if (referred && available(episodes[referred])) {
+  if (query.get("video") === "welcome") {
+    openFilm(0);
+  } else if (referred && available(episodes[referred])) {
     openFilm(referred);
     const button = document.querySelector(".lesson-entry");
     button.firstChild.textContent = "Try the quiz ";

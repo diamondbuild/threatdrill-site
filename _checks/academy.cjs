@@ -15,6 +15,11 @@ unique(episodes.map(e=>e.url));
 assert.equal(lessons.length,53);
 assert.equal(paths.length,10);
 assert.equal(episodes.length,8);
+const welcome = episodes[0];
+assert.equal(welcome.release,null);
+assert.ok(welcome.words.startsWith("Welcome to ThreatDrill Shorts."));
+assert.ok(html.includes('id="cover-title">' + welcome.title + '<'));
+assert.ok(html.includes('id="length">Play · 0:' + welcome.time + '<'));
 assert.equal(followUps.length,5);
 assert.doesNotMatch(html + read("site.js"),/\b16 (?:iPhone )?(?:investigations|cases)\b/i);
 assert.match(html,/24 investigations/);
@@ -43,4 +48,4 @@ for (const [i,e] of episodes.entries()) {
   assert.equal(Date.parse(e.release),Date.UTC(2026,11,20+i,16,30));
   assert.ok(paths.some(p=>p.id===e.lesson) || followUps.some(p=>p.episode===i));
 }
-console.log("Academy OK. Checked 53 lessons, 15 questions, trailer and 7 release times and lesson links.");
+console.log("Academy OK. Checked 53 lessons, 15 questions, welcome video and 7 release times and lesson links.");
