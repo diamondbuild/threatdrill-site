@@ -158,6 +158,13 @@
       screens[i].hidden = i !== index;
     });
   }
+  function routeShift() {
+    if (location.hash !== "#shift") return;
+    chooseTab(1);
+    $("#tour").scrollIntoView({behavior:"instant"});
+  }
+  routeShift();
+  window.addEventListener("hashchange",routeShift);
   tabs.forEach((tab, i) => {
     tab.onclick = () => chooseTab(i);
     tab.onkeydown = e => {
@@ -243,7 +250,7 @@
       (score === webCases[current].steps.length ? "You got every call right." : "Here’s what to remember.") +
       '</h3><p>' + webCases[current].takeaway + '</p><a class="btn lime" href="' + $(".install").href +
       '">Get ThreatDrill for iPhone ' + icon("arrow") + '</a>' +
-      '<p class="fine">16 different cases on iPhone. Play three free or unlock all 16 with Premium.</p>' +
+      '<p class="fine">24 different cases on iPhone. Play four free or unlock all 24 with Premium.</p>' +
       (next === undefined ? "" : '<button class="textlink another">Try ' + webCases[next].title + icon("arrow") + '</button>') +
       '<button class="replay">Replay this case</button></div>';
     if (next !== undefined) $(".another").onclick = () => { selectCase(next); startCase(); };

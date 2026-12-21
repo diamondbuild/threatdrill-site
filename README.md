@@ -16,3 +16,21 @@ for every option and match the poster order in `index.html`. Add the expected
 answers to `_checks/cases.cjs` and run `node _checks/cases.cjs`. Update the
 versioned asset URLs together. Check the direct link `/?case=<slug>`, scoring,
 replay and next case on narrow and wide screens. Scores stay in page memory.
+
+## Academy and Shorts
+
+Use the public summaries and website questions in `academy.js`. Keep the in-app
+question bank private. Run `node _checks/academy.cjs` and `node _checks/cases.cjs`
+before deployment. Keep the asset version strings in sync.
+
+Each episode has a transcript, source and related lesson. Release timestamps
+are UTC. The date gate controls the playlist in the visitor’s browser. It does
+not restrict access to public media URLs. Check the media delivery URLs when
+preparing a new season and keep the original renders backed up.
+
+Week one links with `utm_campaign=week1&utm_content=ep01` through `ep07`
+select a released episode and connect the main quiz link to its question.
+Test the link before and after the episode time, the transcript and the
+billing toggle on a phone. Use the platform reports for viewing behavior
+and Apple’s App Analytics web referrer reports for traffic from the domain.
+Campaign query strings alone do not attribute an individual install.

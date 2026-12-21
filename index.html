@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>ThreatDrill — Learn cybersecurity by solving cases</title>
-  <meta name="description" content="Play three free cybersecurity investigations exclusive to this website. Protect a nest, stop runaway email replies and check who can track a car. No sign-up required.">
+  <title>ThreatDrill — Play free cybersecurity cases and try the Academy</title>
+  <meta name="description" content="Play three free browser cases, try interactive lessons and watch cybersecurity Shorts. Explore 24 iPhone investigations, including four free.">
   <link rel="canonical" href="https://threatdrill.app/">
   <meta name="apple-itunes-app" content="app-id=6795619164">
   <meta name="theme-color" content="#090a0b">
@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="ThreatDrill">
   <meta property="og:title" content="ThreatDrill — Cybersecurity you can play.">
-  <meta property="og:description" content="Make three decisions and see what the evidence tells you. Play free in your browser, then explore 16 different investigations on iPhone.">
+  <meta property="og:description" content="Play three free browser cases, try 10 Academy paths and explore 24 iPhone investigations. Four are free.">
   <meta property="og:url" content="https://threatdrill.app/">
   <meta property="og:image" content="https://threatdrill.app/assets/share.jpg">
   <meta property="og:image:width" content="1200">
@@ -21,9 +21,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png">
   <link rel="preload" href="assets/jakarta.woff" as="font" type="font/woff" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=web-1">
-  <script src="cases.js?v=web-1" defer></script>
-  <script src="site.js?v=web-1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=academy-21a">
+  <script src="cases.js?v=academy-21a" defer></script>
+  <link rel="stylesheet" href="academy.css?v=academy-21a">
+  <script src="academy.js?v=academy-21a" defer></script>
+  <script src="learn.js?v=academy-21a" defer></script>
+  <script src="site.js?v=academy-21a" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -40,7 +43,7 @@
   <div class="wrap bar">
     <a href="./" class="brand"><img src="assets/icon.png" width="44" height="44" alt="">ThreatDrill</a>
     <nav aria-label="Main navigation" id="menu">
-      <a href="#cases">Cases</a><a href="#tour">App tour</a><a href="#academy">Academy</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
+      <a href="#cases">Cases</a><a href="#academy">Academy</a><a href="#watch">Shorts</a><a href="#tour">App tour</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a>
     </nav>
     <a class="btn lime install" href="https://apps.apple.com/us/app/threatdrill/id6795619164"><svg aria-hidden="true" class="i apple"><use href="#i-apple"/></svg>Get the app</a>
     <button class="menu-btn" aria-controls="menu" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" class="i menu"><use href="#i-menu"/></svg></button>
@@ -50,19 +53,21 @@
   <section class="hero" id="cases" aria-labelledby="hero-title">
     <div class="wrap hero-layout">
       <div class="intro">
-        <div class="eyebrow"><span class="pulse"></span> Web exclusive <span class="slash">/</span> 3 free cases</div>
+        <div class="eyebrow"><span class="pulse"></span> 3 free browser cases <span class="slash">/</span> No sign-up</div>
         <h1 id="hero-title">Cybersecurity<br><em>you can play.</em></h1>
         <div class="case-switch" role="group" aria-label="Choose a web case" hidden></div>
         <p class="lede">A wildlife team hands you a drive of eagle photos. One picture could lead strangers straight to the nest. Can you spot the giveaway?</p>
         <div class="actions">
           <button class="btn lime try" data-play><svg aria-hidden="true" class="i play"><use href="#i-play"/></svg>Play this case</button>
-          <a class="btn download" href="https://apps.apple.com/us/app/threatdrill/id6795619164"><svg aria-hidden="true" class="i apple"><use href="#i-apple"/></svg><span>Download on the<strong>App Store</strong></span></a>
+          <a class="btn outline lesson-entry" href="#academy">Try a lesson <svg class="i arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <div class="fine intro-note">3 decisions · Instant feedback · No sign-up</div>
+        <div class="fine intro-note">3 decisions per case &nbsp;·&nbsp; Instant feedback</div>
+        <a href="#watch" class="trailer-link"><svg class="i play" aria-hidden="true"><use href="#i-play"/></svg> Watch ThreatDrill Shorts <span>Season 01</span></a>
         <noscript>Enable JavaScript to play these web cases.</noscript>
       </div>
       <div class="showcase" role="region" aria-roledescription="carousel" aria-label="Website investigations">
         <div class="art">
+          <div class="lens" aria-hidden="true"></div>
           <img class="object active" src="assets/disk.webp?v=4" width="1024" height="1024" alt="An open hard drive with a lime actuator arm" fetchpriority="high">
           <img class="object" src="assets/wire.webp" width="1024" height="1024" alt="An envelope with a payment card and warning sign" fetchpriority="low" aria-hidden="true">
           <img class="object" src="assets/key.webp" width="1024" height="1024" alt="A silver key with a black and lime fob" fetchpriority="low" aria-hidden="true">
@@ -82,79 +87,125 @@
     </div>
   </section>
   <dl class="wrap counts" aria-label="Training in the iPhone app">
-    <div><dt>Cases on iPhone</dt><dd>16</dd></div>
+    <div><dt>iPhone cases · 4 free</dt><dd>24</dd></div>
     <div><dt>Learning paths</dt><dd>10</dd></div>
     <div><dt>Lessons</dt><dd>53</dd></div>
     <div><dt>Practice questions</dt><dd>2,616</dd></div>
   </dl>
-  <section class="wrap tour section" id="tour">
-    <div class="tour-copy">
-      <div class="eyebrow">App tour <span class="slash">/</span> Available on iPhone</div>
-      <h2>Inside ThreatDrill.</h2>
-      <div class="tabs" role="tablist" aria-label="Explore app screens">
-        <button role="tab" id="tab-0" aria-controls="view-0" aria-selected="true" tabindex="0">Desk</button>
-        <button role="tab" id="tab-1" aria-controls="view-1" aria-selected="false" tabindex="-1">Academy</button>
-        <button role="tab" id="tab-2" aria-controls="view-2" aria-selected="false" tabindex="-1">Intel</button>
-        <button role="tab" id="tab-3" aria-controls="view-3" aria-selected="false" tabindex="-1">Progress</button>
+  <section class="section wrap learning" id="academy" aria-labelledby="academy-title">
+    <div class="academy-top">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> ThreatDrill Academy</div>
+        <h2 id="academy-title">Try a lesson.<br><em>Make the call.</em></h2>
+        <p>Choose a path and test one idea here. On iPhone, the first lesson in every path is free.</p>
+        <label class="selector"><span>Learning path</span>
+          <select id="path" aria-label="Choose a learning path"></select>
+        </label>
+        <a class="textlink" href="#library" id="browse">Explore all 53 lessons <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="view" role="tabpanel" id="view-0" aria-labelledby="tab-0" tabindex="0"><h3>Investigate a case</h3><p>Choose a case, inspect the evidence, and decide what to tell the next shift. Revisit it the next day to see what you remember.</p></div>
-      <div class="view" role="tabpanel" id="view-1" aria-labelledby="tab-1" tabindex="0" hidden><h3>Build a study plan</h3><p>Start with a lesson, test yourself with a knowledge check, then review what you’ve learned with flashcards and quizzes.</p></div>
-      <div class="view" role="tabpanel" id="view-2" aria-labelledby="tab-2" tabindex="0" hidden><h3>Take the daily drill</h3><p>Make five decisions with 60 seconds for each. Catch up on security headlines and explore CISA’s catalog of known exploited vulnerabilities.</p></div>
-      <div class="view" role="tabpanel" id="view-3" aria-labelledby="tab-3" tabindex="0" hidden><h3>See how you’re improving</h3><p>Set a daily goal, check your streak, and compare recent shifts. Earn XP as you work your way from Intern to CISO.</p></div>
-      <a class="textlink" href="#shift">Explore practice shifts <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
+      <div class="sample" id="sample">
+        <div class="sample-hd"><div><div class="eyebrow">Free preview</div><h3 id="lesson-title">Authentication &amp; MFA</h3>
+        <div class="meta" id="lesson-meta">Beginner · 14 min in the app</div></div>
+        <img src="assets/books.webp" width="444" height="444" alt="" loading="lazy"></div>
+        <div id="challenge"></div>
+        <noscript>Enable JavaScript to answer the practice question.</noscript>
+      </div>
+    </div>
+    <details id="library">
+      <summary>Academy syllabus <span>10 paths &nbsp; / &nbsp; 53 lessons</span></summary>
+      <div class="tools">
+        <input id="search" type="search" placeholder="Search lessons and skills" aria-label="Search lessons and skills">
+        <select id="group" aria-label="Filter by path"><option value="">All paths</option></select>
+        <select id="level" aria-label="Filter by level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Expert</option></select>
+      </div>
+      <div class="list-count"><span id="matches" role="status"></span><button id="reset">Clear filters</button></div>
+      <div id="syllabus"></div>
+      <div class="more-list"><button class="btn outline" id="more">Show more lessons</button></div>
+    </details>
+  </section>
+  <section class="band" id="watch" aria-labelledby="watch-title">
+   <div class="wrap section cinema">
+    <div class="player-side">
+      <div class="reel">
+        <video id="short" playsinline controls preload="none" aria-label="ThreatDrill video with on-screen captions"></video>
+        <button id="cover" type="button" aria-label="Play video">
+          <img src="assets/radar.webp" width="444" height="444" alt="" loading="lazy">
+          <span class="eyebrow">ThreatDrill &nbsp; / &nbsp; Shorts</span>
+          <strong id="cover-title">Season 1 trailer</strong>
+          <span class="go"><svg class="i play" aria-hidden="true"><use href="#i-play"/></svg> <span id="length">Play · 0:53</span></span>
+        </button>
+      </div>
+      <div class="film-notes"><a id="backup" class="textlink" target="_blank" rel="noopener noreferrer" hidden>Open video in a new tab ↗</a>
+      <details id="words"><summary>Transcript &amp; sources</summary><p id="transcript"></p><a id="source" target="_blank" rel="noopener noreferrer" hidden>Read the source ↗</a></details>
+      <button id="related" class="textlink">Try a practice question →</button></div>
+    </div>
+    <div class="program">
+      <div class="eyebrow">ThreatDrill Shorts &nbsp; / &nbsp; Season 01</div>
+      <h2 id="watch-title">One idea in<br><em>under a minute.</em></h2>
+      <p id="guide">Watch a decision unfold, then see why it matters. Each video includes captions.</p>
+      <div id="playlist" role="group" aria-label="Choose a video"></div>
+      <div class="social"><a href="https://www.youtube.com/@threatdrill" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.instagram.com/threatdrill/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div>
+    </div>
+   </div>
+  </section>
+  <section class="wrap tour section" id="tour" aria-labelledby="tour-title">
+    <div class="tour-copy">
+      <div class="eyebrow">Inside the iPhone app</div>
+      <h2 id="tour-title">Your first case.<br><em>Your first shift.</em></h2>
+      <div class="tabs" role="tablist" aria-label="Explore app screens">
+        <button role="tab" id="tab-0" aria-controls="view-0" aria-selected="true" tabindex="0">Cases</button>
+        <button role="tab" id="tab-1" aria-controls="view-1" aria-selected="false" tabindex="-1">Practice</button>
+        <button role="tab" id="tab-2" aria-controls="view-2" aria-selected="false" tabindex="-1">Academy</button>
+        <button role="tab" id="tab-3" aria-controls="view-3" aria-selected="false" tabindex="-1">Intel</button>
+        <button role="tab" id="tab-4" aria-controls="view-4" aria-selected="false" tabindex="-1">Progress</button>
+      </div>
+      <div class="view" role="tabpanel" id="view-0" aria-labelledby="tab-0" tabindex="0"><h3>Inspect the evidence</h3><p>Open an exhibit, compare details and choose what to do next. Four of the 24 iPhone investigations are free.</p></div>
+      <div class="view" role="tabpanel" id="view-1" aria-labelledby="tab-1" tabindex="0" hidden><h3>Six alerts. One shift.</h3><p>Dismiss, escalate or contain each alert. Work at your own pace or race the clock. Your debrief walks you through each decision.</p></div>
+      <div class="view" role="tabpanel" id="view-2" aria-labelledby="tab-2" tabindex="0" hidden><h3>Study one skill at a time</h3><p>Search a library of 53 lessons. Check your understanding with a quiz, then use missed questions to plan your next session.</p></div>
+      <div class="view" role="tabpanel" id="view-3" aria-labelledby="tab-3" tabindex="0" hidden><h3>Read a headline. Make a decision.</h3><p>Work through five decisions in a Daily Drill and follow security news and CISA’s catalog of known exploited vulnerabilities.</p></div>
+      <div class="view" role="tabpanel" id="view-4" aria-labelledby="tab-4" tabindex="0" hidden><h3>See where you’re improving</h3><p>Track your streak and performance by skill. Earn XP in ranked shifts and progress from Intern to CISO.</p></div>
+      <a class="btn lime" href="https://apps.apple.com/us/app/threatdrill/id6795619164"><svg aria-hidden="true" class="i apple"><use href="#i-apple"/></svg>Try it free on iPhone</a>
     </div>
     <div class="device-stage">
-      <div class="screen s01"><img src="assets/screen-01.webp" width="846" height="1839" loading="eager" alt="ThreatDrill Desk with a case in progress and guided or ranked practice"></div>
-      <div class="screen s05" hidden><img src="assets/screen-05.webp" width="846" height="1839" loading="eager" fetchpriority="low" alt="Academy lesson on asset security and a completed path"></div>
-      <div class="screen s03" hidden><img src="assets/screen-03.webp" width="846" height="1839" loading="eager" fetchpriority="low" alt="Intel daily challenge about a QR code in an inbox"></div>
-      <div class="screen s08" hidden><img src="assets/screen-08.webp" width="846" height="1839" loading="eager" fetchpriority="low" alt="Progress showing a training streak, lessons, and rank"></div>
+      <div class="screen fresh"><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/19/2c/25/192c2556-8684-76db-7616-0a0da28de5ff/01-cases.jpg/800x1600bb.jpg" width="736" height="1600" loading="lazy" referrerpolicy="no-referrer" alt="The Friday Wire in the iPhone case library"></div>
+      <div class="screen fresh" hidden><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1b/c2/49/1bc249bb-7fed-5b24-c031-b0eda51d4f9f/04-Guided.jpg/800x1600bb.jpg" width="736" height="1600" loading="lazy" referrerpolicy="no-referrer" alt="A ThreatDrill practice shift with an unverified request"></div>
+      <div class="screen fresh" hidden><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0d/f0/59/0df05955-32a8-ebcc-4e34-efd94c0ae0d2/05-academy.jpg/800x1600bb.jpg" width="736" height="1600" loading="lazy" referrerpolicy="no-referrer" alt="The threat landscape lesson in Security Fundamentals"></div>
+      <div class="screen s03" hidden><img src="assets/screen-03.webp" width="846" height="1839" loading="lazy" referrerpolicy="no-referrer" alt="Daily Drill and the Intel feed"></div>
+      <div class="screen fresh" hidden><img src="https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/b6/2a/76b62afa-b8e4-3327-c3e8-b0072a58cbba/08-profile.jpg/800x1600bb.jpg" width="736" height="1600" loading="lazy" referrerpolicy="no-referrer" alt="Training streak, XP and skill progress in the iPhone app"></div>
     </div>
   </section>
-  <section class="band" id="shift">
-    <div class="wrap section shift-layout">
-      <div>
-        <div class="eyebrow"><span class="pulse"></span> On Shift <span class="slash">/</span> Available now</div>
-        <div class="spot"><h2>Six alerts.<br><em>One shift.</em></h2><img src="assets/radar.webp" width="444" height="444" alt="" loading="lazy"></div>
-        <p>Dismiss, escalate, or contain each alert before time runs out. Your debrief explains every call and points you to the lesson behind it.</p>
-        <a class="textlink" href="https://apps.apple.com/us/app/threatdrill/id6795619164">Start a shift on iPhone <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
-      </div>
-      <div id="academy">
-        <div class="eyebrow">Academy</div>
-        <div class="spot"><h2>Pick your<br><em>path.</em></h2><img src="assets/books.webp" width="444" height="444" alt="" loading="lazy"></div>
-        <p>Start with a free lesson in each path. Study at your pace or use practice questions to prepare for Security+, CISSP, and CISA exams.</p>
-        <details class="paths">
-          <summary>Browse all 10 learning paths</summary>
-          <ol><li>Security Fundamentals</li><li>SOC Analyst Foundations</li><li>Network &amp; Infrastructure Security</li><li>Cloud Security Foundations</li><li>Web &amp; Application Security</li><li>Security Governance &amp; Risk</li><li>Industrial / OT Security</li><li>AI &amp; LLM Security</li><li>Security Leadership &amp; Architecture</li><li>IS Audit &amp; Assurance</li></ol>
-        </details>
-      </div>
+  <section class="wrap section prices" id="pricing" aria-labelledby="price-title">
+    <div class="eyebrow">iPhone plans</div>
+    <h2 id="price-title">Start with <em>four free cases.</em></h2>
+    <p>Try every learning path before deciding whether to subscribe.</p>
+    <div class="billing" role="group" aria-label="Compare Premium billing periods">
+      <button data-period="month" aria-pressed="true">Monthly</button>
+      <button data-period="year" aria-pressed="false">Annual <span>Save 33%</span></button>
     </div>
-  </section>
-  <section class="wrap section prices" id="pricing">
-    <div class="eyebrow">iPhone app pricing</div>
-    <h2>Start for free.</h2>
-    <p>Try a shift today. Go Premium when you’re ready for more.</p>
     <div class="plans">
       <article class="plan">
         <h3>Free</h3>
         <div class="price">$0 <small>No subscription</small></div>
-        <ul><li>Ranked shifts and debriefs</li><li>Daily drill and live threat intel</li><li>First lesson of each learning path</li><li>Streaks and progress tracking</li></ul>
-        <p class="preview-info">Included free <span>Play three full cases and all nine roles in Inside the Incident.</span></p>
+        <ul><li>4 full iPhone investigations</li><li>All 9 roles in Inside the Incident</li><li>First lesson in each of 10 paths</li><li>Practice shifts, daily drill and threat intel</li><li>Streaks and progress tracking</li></ul>
+        <p class="preview-info">Try it here first <span>Play three separate browser cases without an account.</span></p>
         <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="btn outline">Get the free app <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
       </article>
       <article class="plan premium">
         <h3>Premium</h3>
-        <div class="price">$9.99 <small>per month or $79.99 per year</small></div>
-        <ul><li>Everything in Free</li><li>All 53 lessons and final assessments</li><li>Personalized flashcards and quizzes</li><li>Drill replays and completion certificates</li></ul>
-        <p class="preview-info">Full case library <span>Play all 16 cases, take timed practice exams and try quick question sets.</span></p>
-        <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="btn lime">View on the App Store <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
+        <div class="price" id="cost" aria-live="polite">$9.99 <small>Per month · $79.99 with annual billing</small></div>
+        <ul><li>Everything in Free, plus all 24 investigations</li><li>All 53 lessons and final assessments</li><li>Timed exams and 2,616 practice questions</li><li>Personalized flashcards and quizzes</li><li>Drill replays and completion certificates</li></ul>
+        <p class="preview-info">Study for your next exam <span>Review missed questions and practice for Security+, CISSP and CISA.</span></p>
+        <a href="https://apps.apple.com/us/app/threatdrill/id6795619164" class="btn lime">See Premium on the App Store <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
-    <p class="fine">US prices. Local prices vary. Premium renews automatically until canceled through Apple. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+    <p class="fine">US prices. Compare $79.99 a year with 12 monthly payments of $9.99. Local prices vary.<br>Premium renews automatically until canceled through Apple. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a></p>
+    <a class="textlink reviews" href="https://apps.apple.com/us/app/threatdrill/id6795619164?see-all=reviews">Read ratings and reviews on the App Store ↗</a>
   </section>
   <section class="wrap section faq" id="faq">
     <div><div class="eyebrow">FAQ</div><h2>Questions?</h2><a href="mailto:support@threatdrill.app" class="textlink">Ask support <svg aria-hidden="true" class="i arrow"><use href="#i-arrow"/></svg></a></div>
-    <div><details><summary>Are the website cases in the app?</summary><p>These three free investigations are exclusive to this website. Choose a case above and make three decisions with instant feedback. Your score resets when you reload the page. The iPhone app has its own library of 16 investigations and tracks progress separately.</p></details>
-      <details><summary>What’s included in the iPhone app?</summary><p>Play three full investigations free, take on nine roles in Inside the Incident and work a practice shift. You can also try the daily drill and start each of the ten learning paths. Premium unlocks all 16 investigations and all 53 lessons.</p></details>
+    <div><details><summary>Are the website cases in the app?</summary><p>These three free investigations are exclusive to this website. Choose a case above and make three decisions with instant feedback. Your score resets when you reload the page. The iPhone app has its own library of 24 investigations and tracks progress separately.</p></details>
+      <details><summary>What’s included in the iPhone app?</summary><p>Play four full investigations free, take on nine roles in Inside the Incident and work a practice shift. You can also try the daily drill and start each of the ten learning paths. Premium unlocks all 24 investigations and all 53 lessons.</p></details>
+      <details><summary>How much time does a lesson take?</summary><p>Academy lesson estimates range from 12 to 20 minutes. The <a href="#academy">interactive previews</a> let you try a single decision here first. Practice questions, flashcards and timed exams are separate activities.</p></details>
       <details><summary>Do I need cybersecurity experience?</summary><p>No. Start with Security Fundamentals or try a case above. Each decision includes an explanation, even when you get it right.</p></details>
       <details><summary>Are these real incidents?</summary><p>Cases and shifts are fictional exercises. You work with simulated messages and records. The Intel feed covers real headlines and vulnerabilities from sources including CISA.</p></details>
       <details><summary>Will I earn a certification?</summary><p>ThreatDrill badges and certificates record completion of in-app training. They don’t grant a professional certification. Our study materials are independent of CompTIA, ISC2, and ISACA.</p></details>
@@ -164,7 +215,8 @@
   <section class="bottom">
     <div class="wrap">
       <img src="assets/icon.png" width="72" height="72" loading="lazy" alt="">
-      <h2>Ready for your first shift?</h2>
+      <p class="motto">Think like an analyst.</p>
+      <h2>Follow the evidence.<br><em>Make the call.</em></h2>
       <a class="btn download" href="https://apps.apple.com/us/app/threatdrill/id6795619164"><svg aria-hidden="true" class="i apple"><use href="#i-apple"/></svg><span>Download on the<strong>App Store</strong></span></a>
     </div>
   </section>
