@@ -36,3 +36,12 @@ Test the link before and after the episode time, the transcript and the
 billing toggle on a phone. Use the platform reports for viewing behavior
 and Apple’s App Analytics web referrer reports for traffic from the domain.
 Campaign query strings alone do not attribute an individual install.
+
+## Academy videos
+
+The public player at /academy/ opens the factory lesson by default. Use
+/academy/?lesson=cloud-security for a particular case, and add &preview=1
+for its vertical cut. The player uses same-origin MP4s and matching WebVTT
+files. Each entry in academy/lessons.js links to the appropriate practice
+path in academy.js. Keep review materials and production sources private.
+Run node _checks/videos.cjs along with the other site checks.

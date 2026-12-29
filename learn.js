@@ -2,6 +2,7 @@
   "use strict";
   const $ = id => document.getElementById(id);
   const { lessons, paths, episodes, followUps } = courseGuide;
+  const query = new URLSearchParams(location.search);
   const make = (tag, text, css = "") => {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -62,7 +63,16 @@
     $("challenge").replaceChildren(title,group,result,actions);
   }
   select.onchange = () => preview(Number(select.value));
-  preview(0);
+  const practice = query.get("practice");
+  const initialPath = paths.findIndex(p => p.id === practice);
+  preview(initialPath < 0 ? 0 : initialPath);
+  if (initialPath >= 0 && location.hash === "#academy") {
+    window.addEventListener("load", () => {
+      if (location.hash === "#academy" && matchMedia("(max-width:760px)").matches) {
+        $("sample").scrollIntoView({block:"start",behavior:"instant"});
+      }
+    }, {once:true});
+  }
   function showQuestion(id, extra) {
     const lesson = lessons.find(l => l.id === id);
     const n = paths.findIndex(p => p.path === lesson.path);
@@ -176,7 +186,6 @@
   player.addEventListener("error", () => { if (player.hasAttribute("src")) failed(); });
   player.onended = () => { $("cover").hidden=false; $("length").textContent="Replay"; };
   $("cover").onclick = play;
-  const query = new URLSearchParams(location.search);
   const number = /^ep0([1-7])$/.exec(query.get("utm_content"));
   const referred = query.get("utm_campaign") === "week1" && number ? Number(number[1]) : 0;
   if (query.get("video") === "welcome") {

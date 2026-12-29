@@ -1,0 +1,129 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.568
+Jordan left the company at noon on Friday.
+
+2
+00:00:02.588 --> 00:00:04.244
+Was the account still active?
+
+3
+00:00:04.264 --> 00:00:07.229
+Maya has to prove when access ended.
+
+4
+00:00:07.480 --> 00:00:08.896
+Here’s the first record.
+
+5
+00:00:08.916 --> 00:00:11.431
+A ticket to disable Jordan’s account,
+
+6
+00:00:11.451 --> 00:00:13.519
+closed at 11:59.
+
+7
+00:00:13.539 --> 00:00:14.905
+Would you sign off on that?
+
+8
+00:00:15.157 --> 00:00:17.803
+Look at the account report from 12:15.
+
+9
+00:00:17.823 --> 00:00:19.720
+It still says enabled.
+
+10
+00:00:19.740 --> 00:00:22.856
+The ticket and the system tell different stories.
+
+11
+00:00:23.108 --> 00:00:24.686
+Which would you check next?
+
+12
+00:00:24.706 --> 00:00:26.470
+A. The ticket subject.
+
+13
+00:00:26.490 --> 00:00:29.372
+Or B. The account change log?
+
+14
+00:00:31.117 --> 00:00:33.548
+B. Check the change log.
+
+15
+00:00:33.568 --> 00:00:36.803
+Match Jordan’s account ID and the time zone.
+
+16
+00:00:36.823 --> 00:00:38.313
+There’s the disable event,
+
+17
+00:00:38.333 --> 00:00:40.317
+Friday at two in the afternoon.
+
+18
+00:00:40.568 --> 00:00:43.862
+The company requires access to end at departure.
+
+19
+00:00:43.882 --> 00:00:46.475
+Noon to two means the account stayed enabled
+
+20
+00:00:46.495 --> 00:00:49.141
+for two hours beyond policy.
+
+21
+00:00:49.372 --> 00:00:51.372
+Does that prove Jordan signed in?
+
+22
+00:00:51.392 --> 00:00:52.019
+No.
+
+23
+00:00:52.039 --> 00:00:54.460
+To check for activity during those two hours,
+
+24
+00:00:54.480 --> 00:00:56.641
+Maya needs the sign-in records.
+
+25
+00:00:56.892 --> 00:00:58.676
+Now try it across the team.
+
+26
+00:00:58.696 --> 00:01:00.784
+Start with Friday’s departure list.
+
+27
+00:01:00.804 --> 00:01:03.205
+Match each person to the account records.
+
+28
+00:01:03.225 --> 00:01:06.702
+Flag missing or late changes.
+
+29
+00:01:06.897 --> 00:01:08.578
+Report what the records show.
+
+30
+00:01:08.598 --> 00:01:10.088
+The ticket closed early,
+
+31
+00:01:10.108 --> 00:01:12.387
+and the account was disabled late.
+
+32
+00:01:12.407 --> 00:01:16.042
+After the team fixes the process, test it again.

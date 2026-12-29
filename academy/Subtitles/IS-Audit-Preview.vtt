@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.568
+Jordan left the company at noon on Friday.
+
+2
+00:00:02.588 --> 00:00:04.154
+Was the account still active?
+
+3
+00:00:04.247 --> 00:00:06.762
+A ticket to disable Jordan’s account,
+
+4
+00:00:06.782 --> 00:00:08.850
+closed at 11:59.
+
+5
+00:00:08.870 --> 00:00:10.236
+Would you sign off on that?
+
+6
+00:00:10.488 --> 00:00:13.134
+Look at the account report from 12:15.
+
+7
+00:00:13.154 --> 00:00:15.001
+It still says enabled.
+
+8
+00:00:15.001 --> 00:00:16.701
+Check the change log.
+
+9
+00:00:16.779 --> 00:00:18.269
+There’s the disable event,
+
+10
+00:00:18.289 --> 00:00:20.234
+Friday at two in the afternoon.
+
+11
+00:00:20.296 --> 00:00:22.889
+Noon to two means the account stayed enabled
+
+12
+00:00:22.909 --> 00:00:25.534
+for two hours beyond policy.

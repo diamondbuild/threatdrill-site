@@ -2,7 +2,7 @@
 :root{--line:#303537;--pale:#e5eadc}
 .top{border-bottom:1px solid #ffffff12;background:#090a0bf2}
 .bar{height:82px}
-nav{gap:clamp(18px,2.2vw,36px)}
+nav{gap:clamp(18px,2.2vw,36px);white-space:nowrap}
 .hero{background:radial-gradient(ellipse 44% 75% at 73% 44%,#a7e41c0d,transparent 86%),var(--bg)}
 .hero-layout{padding:10px 0 clamp(36px,3.2vw,54px)}
 .hero:after{background-size:49px 49px}
@@ -23,6 +23,8 @@ nav{gap:clamp(18px,2.2vw,36px)}
 .counts div{gap:7px}
 .academy-top{display:grid;grid-template-columns:41% minmax(0,1fr);align-items:center;gap:8%}
 .academy-top>div:first-child>p{max-width:440px}
+.watch-lessons{display:flex;width:fit-content;max-width:100%;min-height:48px;margin-top:22px;padding:12px 20px;white-space:normal;font-size:15px}
+.watch-lessons .play{width:17px}
 .selector{max-width:450px;display:block;margin-top:30px}
 .selector>span,.unit-path,.meta,.list-count,.clip small,.clip>span,.billing span{font:550 13px/1.45 var(--mono);color:#b0b7b4}
 .selector>span{display:block;margin-bottom:9px}
@@ -109,8 +111,10 @@ nav{gap:clamp(18px,2.2vw,36px)}
  .tools{grid-template-columns:1.35fr 1fr .67fr;gap:9px}
  .learning select,.learning input{padding-left:11px}
 }
-@media(min-width:761px) and (max-width:920px){
+@media(min-width:761px) and (max-width:960px){
  .bar{gap:12px}nav{font-size:13px;gap:12px}
+}
+@media(min-width:761px) and (max-width:920px){
  .hero-layout{grid-template-columns:55% 45%}
  .case-switch button{padding-inline:9px;font-size:13px}
  .actions .lesson-entry{font-size:15px;padding-inline:16px}
