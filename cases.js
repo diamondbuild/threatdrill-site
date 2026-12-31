@@ -2,65 +2,66 @@
 // Each choice contains a label, supporting detail and feedback for that choice.
 const webCases = [
   {
-    "slug": "off-the-map",
-    "title": "Off the Map",
-    "label": "Nest photo",
+    "slug": "no-room-for-mars",
+    "title": "No Room for Mars",
+    "label": "Star chart",
     "art": "disk",
-    "hook": "A wildlife team hands you a drive of eagle photos. One picture could lead strangers straight to the nest. Can you spot the giveaway?",
-    "takeaway": "Check both the picture and the data inside the file. Then open the public download to see exactly what a visitor gets.",
+    "hook": "The planetarium doors open in ten minutes. The show drive has 82 GB free. Why can’t it save one tiny chart of Mars?",
+    "takeaway": "Check both free space and file limits. Cap disposable files, then test that essential work still succeeds when the cap is reached.",
     "steps": [
       {
-        "question": "Where is the map pin coming from?",
-        "brief": "You’re editing a rescue center newsletter. You removed the place name, but the draft still puts a map pin beside the nest.",
+        "question": "What stopped the save?",
+        "brief": "At Lantern Dome, the projector reads last night’s sky just fine. Tonight’s chart needs a new file. You check the show account.",
         "evidence": [
-          ["Caption", "An eaglet takes its first flight"],
-          ["File details", "GPS coordinates recorded"],
-          ["Filename", "flight-17.jpg"]
+          ["Chart size", "12 KB · 82 GB available"],
+          ["File count", "20,000 of 20,000 allowed"],
+          ["Access", "Create and edit allowed"]
         ],
         "options": [
-          ["The filename", "The number might mark a trail.",
-            "A sequence number alone can’t place the pin. The file details contain the GPS coordinates for that spot."],
-          ["The file details", "The camera saved a location.",
-            "The camera stored coordinates inside the photo. Changing the caption leaves that location data in place."],
-          ["The caption", "The bird species might give it away.",
-            "The text mentions a bird, but the file itself contains an exact location. That’s enough to place the pin."]
+          ["The file limit", "Every slot is in use.",
+            "Even a tiny chart needs a slot. The account has used all 20,000, so it can read old charts but can’t add one."],
+          ["The chart size", "The chart needs more space.",
+            "The drive has room for 12 KB. Shrinking the chart would still leave you one file over the limit."],
+          ["The access rules", "The account can only read.",
+            "The account already has permission to create files. Extra rights won’t free a slot."]
         ],
-        "best": 1
+        "best": 0
       },
       {
-        "question": "Which photo can go in the draft?",
-        "brief": "The editor needs a photo with no coordinates and no visible clue to the trail. Keep the original in the private archive.",
+        "question": "How do you make room safely?",
+        "brief": "The operator can pause one job. Keep the original sky charts and the incident log. Only expired previews are cleared for removal.",
         "evidence": [
-          ["Copy A", "GPS removed · trail sign visible"],
-          ["Copy B", "GPS saved · close crop"],
-          ["Copy C", "GPS removed · close crop, sky only behind the bird"]
+          ["Preview job", "Saves a new file every second"],
+          ["Expired", "4,000 previews · safe to rebuild"],
+          ["Sky charts", "One large atlas · required for playback"]
         ],
         "options": [
-          ["Copy A", "The map pin is gone.",
-            "The sign still identifies the trail. Copy C removes the coordinates and leaves only sky behind the bird."],
-          ["Copy B", "The sign is out of frame.",
-            "The crop hides the sign, but B still contains the GPS data. C passes both checks."],
-          ["Copy C", "Both location clues are gone.",
-            "C has no coordinates or recognizable landmark. The private original can still serve the research team."]
+          ["Compress the atlas", "Keep it as one smaller file.",
+            "A smaller atlas still takes one slot. It leaves the file count unchanged and the preview job running."],
+          ["Pause previews only", "Stop the stream of new files.",
+            "Pausing stops new attempts, but all 20,000 slots are still occupied. Clear expired previews too."],
+          ["Pause and clear", "Stop previews and remove expired ones.",
+            "Pausing the job keeps it from taking the slots back. Clearing just the expired previews frees 4,000 slots and preserves the charts and log."]
         ],
         "best": 2
       },
       {
-        "question": "Is it safe to publish?",
-        "brief": "Copy C looks perfect on the page. A final check of the draft turns up two different files.",
+        "question": "Which test proves the fix holds?",
+        "brief": "Mars lights up the dome. Before tomorrow’s show, the team adds a limit to the preview folder. Test it in a copy of the show system.",
         "evidence": [
-          ["Page image", "Copy C · no GPS"],
-          ["Download", "Original · GPS present"]
+          ["New rule", "Keep the latest 500 previews"],
+          ["Test start", "500 previews · oldest is #1"],
+          ["Goal", "Keep new previews and save a fresh chart"]
         ],
         "options": [
-          ["Fix the download first", "Point it to C and test as a visitor.",
-            "A visitor could download the original and read its coordinates. Test the actual download after switching it to C."],
-          ["Publish the page", "The photo on screen passed.",
-            "The download still exposes the nest. Point it to C and inspect the file a visitor receives."],
-          ["Rename the original", "Remove its archive number.",
-            "A new filename leaves GPS data intact. Serve C for both the page and the download, then verify both."]
+          ["Run A", "501 previews · new chart saved",
+            "The chart saved this time, but the folder grew past 500. More previews could fill the account again."],
+          ["Run B", "Previews #2–501 · new chart saved",
+            "The oldest preview rolled off as the new one arrived. The folder stayed at 500 and the projector saved a new chart."],
+          ["Run C", "Previews #1–500 · new preview rejected",
+            "Rejecting the next preview keeps the count down but leaves the operator with an old view. Run B keeps the latest 500 and saves a chart."]
         ],
-        "best": 0
+        "best": 1
       }
     ]
   },
